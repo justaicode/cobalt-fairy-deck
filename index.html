@@ -4,20 +4,26 @@
 <meta charset="utf-8">
 <title>Reimagining Cobalt Fairy · Summit 2026</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Keys: → / Space / PageDown = next build or slide · ← / PageUp = back · P = presenter window
+        F = full screen · B = black screen · Home / End
+  URL:  #12.2 = slide 12, build 2 · ?print = all slides, all builds (for PDF)
+-->
 <style>
 :root{
   --navy:#070F24; --navy2:#0D1B42; --cobalt:#2F5BEA; --cobalt-l:#5B82FF; --pale:#A9C4FF;
-  --ink:#F3F6FF; --mute:#8E9CC4; --line:rgba(169,196,255,.18);
-  --l-bg:#F4F6FB; --l-ink:#0B1636; --l-mute:#59627E; --l-line:#DCE2F0; --bar2:#8FB0F7;
+  --ink:#F3F6FF; --soft:#C9D6F5; --mute:#8E9CC4; --line:rgba(169,196,255,.18);
+  --l-bg:#F4F6FB; --l-ink:#0B1636; --l-mute:#59627E; --l-line:#DCE2F0; --warm:#FFB98A;
   --serif:"New York","Iowan Old Style",Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#000;overflow:hidden;font-family:var(--sans);color:var(--ink)}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:#000}
 
-/* ---------- slide frame ---------- */
-.slide{position:absolute;inset:0;padding:120px 140px 110px;opacity:0;visibility:hidden;overflow:hidden;
+/* ---------- frame ---------- */
+.slide{position:absolute;inset:0;padding:130px 140px 110px;opacity:0;visibility:hidden;overflow:hidden;
   background:radial-gradient(1200px 800px at 85% 10%,rgba(47,91,234,.22),transparent 60%),linear-gradient(160deg,var(--navy2),var(--navy) 55%)}
 .slide.active{opacity:1;visibility:visible}
 .slide.fade.active{animation:fadein 1.1s ease both}
@@ -27,18 +33,24 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:var(--sans);co
 .light .kicker{color:var(--cobalt)}
 .num{position:absolute;right:140px;bottom:48px;font-size:20px;color:var(--mute);font-variant-numeric:tabular-nums}
 .light .num{color:var(--l-mute)}
-.src{position:absolute;left:140px;bottom:48px;font-size:19px;color:var(--mute);max-width:1300px}
+.src{position:absolute;left:140px;bottom:48px;font-size:19px;color:var(--mute);max-width:1450px;line-height:1.35}
 .light .src{color:var(--l-mute)}
+.review{position:absolute;right:140px;top:46px;background:#FFE3C2;color:#6B3500;font-size:18px;font-weight:700;padding:9px 16px;border-radius:8px;letter-spacing:.02em}
 .notes{display:none}
 
-h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.05}
-h2{font-size:84px;max-width:1500px}
-.sub{font-size:36px;color:var(--pale);margin-top:28px;max-width:1400px;line-height:1.3}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.08}
+h2{font-size:84px;max-width:1550px}
+.sub{font-size:36px;color:var(--pale);margin-top:26px;max-width:1450px;line-height:1.3}
 .light .sub{color:var(--l-mute)}
+i,em{font-style:italic}
 
-/* builds */
 .b{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
 .b.on{opacity:1;transform:none}
+
+/* content slides: title on top, main block centred in the remaining space */
+.slide:not(.cover):not(.statement):not(.chap){display:flex;flex-direction:column}
+.slide:not(.chap)>.steps,.slide:not(.chap)>.cards,.slide:not(.chap)>.panels,.slide:not(.chap)>.bigstats{margin-top:auto!important;margin-bottom:auto}
+.slide>.cols{flex:1;height:auto}
 
 /* ---------- cover ---------- */
 .cover{display:flex;flex-direction:column;justify-content:center;padding-left:180px;
@@ -46,8 +58,8 @@ h2{font-size:84px;max-width:1500px}
              radial-gradient(600px 400px at 20% 110%,rgba(91,130,255,.18),transparent 70%),var(--navy)}
 .cover .eyebrow{font-size:24px;letter-spacing:.32em;color:var(--pale);font-weight:600}
 .cover h1{font-size:150px;margin:36px 0 40px;max-width:1200px}
-.cover h1 em{font-style:italic;color:var(--pale)}
-.cover .tag{font-size:36px;color:#C9D6F5;max-width:1000px;line-height:1.35}
+.cover h1 em{color:var(--pale)}
+.cover .tag{font-size:36px;color:var(--soft);max-width:1000px;line-height:1.35}
 .cover .who{margin-top:90px;font-size:26px;color:var(--mute)}
 .cover .who b{color:var(--ink);font-weight:600}
 .dust{position:absolute;inset:0;pointer-events:none}
@@ -55,34 +67,77 @@ h2{font-size:84px;max-width:1500px}
 @keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
 .ring{position:absolute;border:1px solid rgba(169,196,255,.16);border-radius:50%}
 
-/* ---------- chapter opener ---------- */
-.chap{display:flex;flex-direction:column;justify-content:center}
-.chap .big{position:absolute;right:100px;bottom:-60px;font-family:var(--serif);font-size:520px;line-height:1;color:rgba(169,196,255,.07)}
-.chap .label{font-size:24px;letter-spacing:.24em;text-transform:uppercase;color:var(--pale);font-weight:600}
-.chap h2{margin-top:24px}
-.waves{display:flex;margin-top:110px}
-.wave{flex:1;position:relative;padding:44px 40px 0 0}
-.wave::before{content:"";position:absolute;left:0;right:-60px;top:0;height:6px;border-radius:3px;
-  background:linear-gradient(90deg,var(--cobalt),rgba(91,130,255,.15))}
-.wave .n{font-size:20px;color:var(--mute);letter-spacing:.14em}
-.wave h3{font-family:var(--serif);font-weight:500;font-size:46px;margin:14px 0 12px}
-.wave p{font-size:28px;color:#C9D6F5;line-height:1.35}
+/* ---------- statement ---------- */
+.statement{display:flex;flex-direction:column;justify-content:center;padding-left:180px}
+.statement h2{font-size:116px;max-width:1500px;line-height:1.05}
+.statement .sub{font-size:42px;margin-top:40px}
+.statement.glow{background:radial-gradient(1000px 700px at 80% 60%,rgba(47,91,234,.35),transparent 65%),var(--navy)}
 
-/* ---------- two-column ---------- */
-.cols{display:grid;grid-template-columns:640px 1fr;gap:100px;height:100%;align-items:center}
+/* ---------- chapter opener ---------- */
+.chap{display:flex;flex-direction:column;justify-content:center;padding-left:160px}
+.chap .big{position:absolute;right:90px;bottom:-70px;font-family:var(--serif);font-size:560px;line-height:1;color:rgba(169,196,255,.06)}
+.chap .label{font-size:30px;letter-spacing:.22em;text-transform:uppercase;color:var(--pale);font-weight:600}
+.chap h2{margin-top:26px;font-size:108px}
+.chap .sub{font-size:44px}
+
+/* ---------- reusable blocks ---------- */
+.waves{display:flex;margin-top:110px}
+.wave{flex:1;position:relative;padding:48px 44px 0 0}
+.wave::before{content:"";position:absolute;left:0;right:-60px;top:0;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--cobalt),rgba(91,130,255,.15))}
+.wave .n{font-size:24px;color:var(--mute);letter-spacing:.14em}
+.wave h3{font-size:60px;margin:16px 0 14px}
+.wave p{font-size:34px;color:var(--soft);line-height:1.3}
+
+.steps{display:grid;gap:36px;margin-top:90px}
+.steps.s3{grid-template-columns:repeat(3,1fr)} .steps.s4{grid-template-columns:repeat(4,1fr)} .steps.s5{grid-template-columns:repeat(5,1fr);gap:30px} .s5 .step h3{font-size:46px} .s5 .step p{font-size:30px}
+.step{border-top:6px solid var(--cobalt);padding-top:30px}
+.step .n{font-size:22px;letter-spacing:.14em;color:var(--mute);font-variant-numeric:tabular-nums}
+.step h3{font-size:58px;margin:14px 0 16px}
+.step p{font-size:34px;color:var(--soft);line-height:1.35}
+.light .step p{color:var(--l-mute)}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:80px}
+.cards.c3{grid-template-columns:repeat(3,1fr)} .c3 .card h3{font-size:56px}
+.card{border:1px solid var(--line);border-radius:28px;padding:56px 60px;min-height:380px;background:rgba(255,255,255,.035)}
+.card .tag{font-size:21px;letter-spacing:.16em;text-transform:uppercase;color:var(--pale);font-weight:600}
+.card h3{font-size:66px;margin:22px 0 22px}
+.card p{font-size:36px;color:var(--soft);line-height:1.4}
+.card.hl{border-color:rgba(91,130,255,.6);background:rgba(47,91,234,.14)}
+.light .card{background:#fff;border-color:var(--l-line)} .light .card p{color:var(--l-mute)} .light .card .tag{color:var(--cobalt)}
+
+.list{list-style:none;margin-top:70px;display:flex;flex-direction:column;gap:30px}
+.list li{font-size:40px;line-height:1.3;display:flex;gap:28px;align-items:baseline}
+.list li::before{content:"";flex:0 0 36px;height:3px;background:var(--cobalt-l);transform:translateY(-12px)}
+
+.cols{display:grid;grid-template-columns:620px 1fr;gap:100px;height:100%;align-items:center}
 .cols h2{font-size:76px}
 
 /* chat mock */
 .chat{display:flex;flex-direction:column;gap:22px}
-.msg{border-radius:22px;padding:26px 32px;font-size:25px;line-height:1.45;max-width:880px}
+.msg{border-radius:22px;padding:26px 32px;font-size:25px;line-height:1.45;max-width:900px}
 .msg.you{align-self:flex-end;background:var(--cobalt);color:#fff;border-bottom-right-radius:6px}
 .msg.ai{background:rgba(255,255,255,.06);border:1px solid var(--line);border-bottom-left-radius:6px;color:#DDE6FF}
 .msg .subj{font-weight:600;color:#fff;display:block;margin-bottom:8px}
 .msg .lab{display:block;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
-.pick{margin-top:6px;font-size:26px;color:var(--pale);display:flex;gap:14px;align-items:center}
+.msg ol{margin-left:30px} .msg li{margin:4px 0}
+.pick{margin-top:6px;font-size:27px;color:var(--pale);display:flex;gap:14px;align-items:center}
 .pick::before{content:"";width:40px;height:2px;background:var(--pale)}
 
-/* ---------- stats ---------- */
+/* book covers (slide 9) */
+.shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-bottom:26px}
+.bk{aspect-ratio:2/3;border-radius:6px;padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.4);color:#FFF6E6;position:relative;overflow:hidden}
+.bk .t{font-family:var(--serif);font-size:23px;line-height:1.1;font-style:italic}
+.bk .orn{width:50%;height:1px;background:currentColor;margin:8px auto;opacity:.7}
+.bk .a{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.bk::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(0,0,0,.45),transparent 60%)}
+
+/* agent log (slide 11) */
+.log{font-family:var(--mono);font-size:23px;line-height:1.5;background:#050B1C;border:1px solid var(--line);border-radius:18px;padding:30px 34px;color:#C9D6F5}
+.log div{padding:6px 0}
+.log .ok{color:#7DDB9B} .log .warn{color:var(--warm)} .log .dim{color:var(--mute)}
+
+/* stats */
 .panels{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;margin-top:80px}
 .panel{border:1px solid var(--line);border-radius:28px;padding:44px 48px;background:rgba(255,255,255,.03)}
 .panel .ph{font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:var(--pale);font-weight:600}
@@ -90,44 +145,73 @@ h2{font-size:84px;max-width:1500px}
 .stats{display:flex;gap:56px;margin-top:44px}
 .stat .v{font-family:var(--serif);font-size:116px;line-height:1;color:#fff;white-space:nowrap}
 .stat .v small{font-size:.5em;margin-left:6px}
-.stat .k{font-size:26px;color:#C9D6F5;margin-top:14px;max-width:300px;line-height:1.3}
-.panel.warn{border-color:rgba(255,176,120,.35)}
-.panel.warn .ph{color:#FFB98A}
+.stat .k{font-size:26px;color:var(--soft);margin-top:14px;max-width:300px;line-height:1.3}
+.panel.warn{border-color:rgba(255,176,120,.35)} .panel.warn .ph{color:var(--warm)}
+.bigstats{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;margin-top:130px}
+.bigstat .v{font-family:var(--serif);font-size:150px;line-height:1;white-space:nowrap}
+.bigstat .k{font-size:34px;color:var(--soft);margin-top:20px}
+.bigstat .v.up{color:#fff}
 
-/* ---------- light chart slide ---------- */
+/* chart */
 .chartwrap{display:grid;grid-template-columns:1150px 1fr;gap:60px;margin-top:50px;align-items:end}
 .callouts{display:flex;flex-direction:column;gap:60px;padding-bottom:70px}
 .callout .v{font-family:var(--serif);font-size:140px;line-height:1;color:var(--cobalt)}
 .callout .k{font-size:30px;color:var(--l-ink);margin-top:10px}
 svg text{font-family:var(--sans)}
 
-/* ---------- Pulse demo ---------- */
-.pulse-top{display:flex;justify-content:space-between;align-items:flex-end;margin-top:30px}
+/* evolve loop (slide 18) */
+.loop{position:relative;width:760px;height:620px}
+.node{position:absolute;width:300px;text-align:center}
+.node .dot{width:150px;height:150px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font-family:var(--serif);font-size:64px;
+  background:radial-gradient(circle at 35% 30%,var(--cobalt-l),var(--cobalt));box-shadow:0 0 60px rgba(47,91,234,.45)}
+.node h3{font-size:44px} .node p{font-size:25px;color:var(--soft);margin-top:8px;line-height:1.3}
+
+/* feedback before/after (slide 30) */
+.note{border-radius:22px;padding:44px 48px;font-size:34px;line-height:1.45}
+.note.vague{background:rgba(255,255,255,.04);border:1px dashed var(--line);color:var(--mute)}
+.note.sharp{background:rgba(47,91,234,.14);border:1px solid rgba(91,130,255,.55);color:#E6ECFF}
+.note .lab{display:block;font-size:19px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;font-weight:600}
+.note q{font-family:var(--serif);font-style:italic;color:#fff}
+
+/* manor (slide 16) */
+.world{position:absolute;right:0;top:0;bottom:0;width:1100px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.world svg{width:100%;height:100%}
+.keys{position:absolute;left:120px;top:250px;display:grid;grid-template-columns:repeat(3,56px);gap:8px}
+.keys span{height:56px;border:1.5px solid rgba(201,214,245,.6);border-radius:10px;display:grid;place-items:center;font:600 22px var(--sans);color:var(--soft);background:rgba(7,15,36,.55)}
+.keys span:first-child{grid-column:2} .keys span:nth-child(2){grid-column:1}
+
+/* Pulse */
+.pulse-top{display:flex;justify-content:space-between;align-items:flex-end;margin-top:30px;min-height:72px}
 .seg{display:inline-flex;background:#E6EAF5;border-radius:999px;padding:6px}
 .seg button{border:0;background:none;font:600 22px var(--sans);color:var(--l-mute);padding:14px 26px;border-radius:999px;cursor:pointer}
 .seg button.on{background:#fff;color:var(--l-ink);box-shadow:0 2px 8px rgba(11,22,54,.12)}
 .ghost{border:2px solid var(--cobalt);background:none;color:var(--cobalt);font:600 22px var(--sans);padding:14px 26px;border-radius:999px;cursor:pointer}
-.bars{margin-top:60px;display:flex;flex-direction:column;gap:38px}
-.row{display:grid;grid-template-columns:420px 1fr 300px;align-items:center;gap:30px}
+.bars{margin-top:70px;display:flex;flex-direction:column;gap:52px}
+.row{display:grid;grid-template-columns:420px 1fr 340px;align-items:center;gap:30px}
 .row .nm{font-family:var(--serif);font-size:44px;white-space:nowrap}
 .track{height:64px;background:#E6EAF5;border-radius:6px;overflow:hidden}
 .fill{height:100%;background:var(--cobalt);border-radius:0 6px 6px 0;transition:width .8s cubic-bezier(.2,.7,.2,1)}
 .row .val{font-family:var(--serif);font-size:52px;font-variant-numeric:tabular-nums}
 .row .calc{display:block;font-family:var(--sans);font-size:22px;color:var(--l-mute);margin-top:4px}
-.mode-note{margin-top:46px;font-size:26px;color:var(--l-mute)}
-.sheet{position:absolute;inset:150px 140px 110px;background:#fff;border-radius:24px;box-shadow:0 30px 80px rgba(11,22,54,.25);
-  padding:36px 44px;display:none;overflow:hidden}
+.mode-note{margin-top:44px;font-size:26px;color:var(--l-mute)}
+.claim{margin-top:40px;display:flex;gap:24px;align-items:center;font-size:30px}
+.claim .ai{background:#fff;border:1px solid var(--l-line);border-radius:18px;padding:20px 28px;box-shadow:0 6px 20px rgba(11,22,54,.08)}
+.claim .ai b{color:var(--cobalt);font-size:18px;letter-spacing:.14em;display:block;margin-bottom:6px}
+.claim .ask{font-family:var(--serif);font-size:40px;font-style:italic}
+.sheet{position:absolute;inset:150px 140px 100px;background:#fff;border-radius:24px;box-shadow:0 30px 80px rgba(11,22,54,.25);padding:32px 44px;display:none;overflow:hidden;z-index:5}
 .sheet.open{display:block}
-.sheet h4{font-size:26px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.sheet table{width:100%;border-collapse:collapse;font-size:21px;font-variant-numeric:tabular-nums}
-.sheet th{text-align:left;color:var(--l-mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--l-line)}
-.sheet td{padding:8px 10px;border-bottom:1px solid var(--l-line)}
-.sheet td.r,.sheet th.r{text-align:right}
-.sheet tr.sum td{font-weight:700;border-bottom:2px solid var(--l-line)}
+.sheet h4{font-size:26px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sheet table{width:100%;border-collapse:collapse;font-size:20px;font-variant-numeric:tabular-nums}
+.sheet th{text-align:left;color:var(--l-mute);font-weight:600;padding:7px 10px;border-bottom:2px solid var(--l-line)}
+.sheet td{padding:6px 10px;border-bottom:1px solid var(--l-line)}
+.sheet .r{text-align:right}
+.sheet tr.sum td{font-weight:700;border-bottom:2px solid var(--l-line);background:#F4F6FB}
+.chips{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px}
+.chip{border-radius:999px;padding:12px 24px;font-size:26px;font-weight:600;border:1.5px solid var(--line);color:var(--soft)}
+.chip.ok{border-color:rgba(125,219,155,.6);color:#9BE6B2} .chip.no{border-color:rgba(255,155,122,.5);color:#FFB49A;text-decoration:line-through}
 
 /* ---------- presenter ---------- */
-#presenter{display:none;position:fixed;inset:0;background:#05091A;color:var(--ink);padding:28px;gap:24px;
-  grid-template-columns:1.55fr 1fr;grid-template-rows:auto 1fr}
+#presenter{display:none;position:fixed;inset:0;background:#05091A;color:var(--ink);padding:28px;gap:24px;grid-template-columns:1.55fr 1fr;grid-template-rows:auto 1fr}
 .presenting #presenter{display:grid}
 .presenting #stage{display:none}
 #pbar{grid-column:1/3;display:flex;gap:40px;align-items:baseline;font-variant-numeric:tabular-nums}
@@ -139,8 +223,7 @@ svg text{font-family:var(--sans)}
 .mini .slide{opacity:1;visibility:visible;animation:none}
 #pright{display:flex;flex-direction:column;gap:20px;min-height:0}
 #pnotes{flex:1;overflow:auto;font-size:24px;line-height:1.5;background:#0B1330;border-radius:10px;padding:22px 26px}
-#pnotes p{margin-bottom:14px}
-#pnotes .next{color:var(--pale)}
+#pnotes p{margin-bottom:14px} #pnotes .next{color:var(--pale)} #pnotes .cue{color:var(--warm)}
 #pbuild{font-size:16px;color:var(--mute)}
 
 /* ---------- print / pdf ---------- */
@@ -155,7 +238,8 @@ svg text{font-family:var(--sans)}
 <body>
 <div id="stage">
 
-<!-- ================= 01 COVER ================= -->
+<!-- ============================================================ CHAPTER 1 · THE FOUNDATION -->
+
 <section class="slide cover" data-n="1" data-t="45">
   <div class="dust" id="dust"></div>
   <div class="ring" style="width:900px;height:900px;right:-60px;top:90px"></div>
@@ -169,25 +253,78 @@ svg text{font-family:var(--sans)}
   </aside>
 </section>
 
-<!-- ================= 02 CHART ================= -->
-<section class="slide light" data-n="2" data-t="95" data-ch="1 · The Foundation">
+<section class="slide light" data-n="2" data-t="95">
   <h2>We have almost doubled our revenue</h2>
   <div class="chartwrap">
-    <svg id="chart2" viewBox="0 0 1150 640" width="1150" height="640" role="img" aria-label="Revenue and net profit 2023 to 2026E"></svg>
+    <svg id="chart2" viewBox="0 0 1150 640" width="1150" height="640" role="img" aria-label="Revenue and net profit, 2023 to 2026E, USD millions: 2023 1.61 and 1.03; 2024 2.34 and 1.56; 2025 2.79 and 1.70; 2026E 3.13 and 2.11"></svg>
     <div class="callouts">
       <div class="callout b"><div class="v">~2×</div><div class="k">Revenue since 2023</div></div>
       <div class="callout b"><div class="v">&gt;2×</div><div class="k">Net profit since 2023</div></div>
     </div>
   </div>
-  <div class="src">Source: Cobalt Fairy accounting and dashboard. 2026E is a run-rate estimate through 4 December. 2025 net profit derived from the reported 61% margin.</div>
+  <div class="src">Source: Cobalt Fairy accounting and dashboard. 2026E is a run-rate estimate through 4 December (338 days extrapolated to 365). 2025 net profit derived from the reported 61% margin.</div>
   <aside class="notes">
-    <p>In 2023 we were a $1.6 million company. Our run rate puts 2026 at $3.13 million in revenue and about $2.1 million in profit.</p>
-    <p>That's your work. Thank the team: we grew the business and kept the economics of every release steady.</p>
+    <p>In 2023 we were a $1.6 million company. This year we're on track for $3.13 million in revenue and about $2.1 million in profit.</p>
+    <p class="cue">Click: revenue, almost double. Click: profit, more than double.</p>
+    <p>That is your work. You grew the business and kept the economics of every release steady. Thank you.</p>
     <p class="next">NEXT: Growth is one part of the story. Let's look at how we grew.</p>
   </aside>
 </section>
 
-<!-- ================= 07 CHAPTER OPENER ================= -->
+<section class="slide" data-n="3" data-t="70">
+  <div class="review">FINANCE TO CONFIRM</div>
+  <h2>We grew while spending less per release</h2>
+  <p class="sub">2026 year to date, through 4 December</p>
+  <div class="bigstats">
+    <div class="bigstat b"><div class="v up">+14.2%</div><div class="k">Sales</div></div>
+    <div class="bigstat b"><div class="v up">−18.0%</div><div class="k">Expenses per new release</div></div>
+    <div class="bigstat b"><div class="v up">67.4%</div><div class="k">Profit margin</div></div>
+  </div>
+  <div class="src">Source: Cobalt Fairy dashboard, 4 December 2026.</div>
+  <aside class="notes">
+    <p class="cue">Before presenting: Finance confirms the comparison period and division scope. Note that full-year growth from $2.79M to $3.13M is +12.2%, so make sure the +14.2% basis is clear. Then delete the orange badge.</p>
+    <p>More releases, and each one cost less to make. Sales per new release held at around $9,000.</p>
+    <p class="cue">Click, click, click.</p>
+    <p class="next">NEXT: That gives us a strong starting point.</p>
+  </aside>
+</section>
+
+<section class="slide statement glow" data-n="4" data-t="35">
+  <h2>What if our biggest competitive advantage is still ahead of us?</h2>
+  <aside class="notes">
+    <p>Pause here. Let it land.</p>
+    <p>We already know how to build a publishing business. What becomes possible when we add capabilities we've never used systematically?</p>
+    <p class="next">NEXT: Think of the things we've had to leave on the drawing board.</p>
+  </aside>
+</section>
+
+<section class="slide statement" data-n="5" data-t="45">
+  <h2>What could we do that we couldn't do before?</h2>
+  <aside class="notes">
+    <p>Test an idea in an afternoon instead of waiting months for software. Let an editor try a brand-new kind of manuscript check. Let a small team explore ten times as many ideas.</p>
+    <p>You'll see some of that today.</p>
+    <p class="next">NEXT: First, where are we starting from?</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="6" data-t="70">
+  <h2>We grew with limited use of AI</h2>
+  <p class="sub">2026 full-year estimates</p>
+  <div class="bigstats">
+    <div class="bigstat"><div class="v up">$3.13M</div><div class="k">Revenue</div></div>
+    <div class="bigstat"><div class="v up">$2.11M</div><div class="k">Net profit</div></div>
+    <div class="bigstat"><div class="v up">348</div><div class="k">New releases</div></div>
+  </div>
+  <div class="src">Source: Cobalt Fairy dashboard. Full-year estimate based on run rate through 4 December.</div>
+  <aside class="notes">
+    <p>Some of us use AI now and then, for a question or an interview. As a company, we've barely started.</p>
+    <p>Every one of these numbers was built by this team, mostly without it. Imagine what the same team can do with it.</p>
+    <p class="next">NEXT: To see what we could add, let's look at how the tools have evolved.</p>
+  </aside>
+</section>
+
+<!-- ============================================================ CHAPTER 2 · THE EVOLUTION OF AI -->
+
 <section class="slide chap fade" data-n="7" data-t="75">
   <div class="big">02</div>
   <div class="label">Chapter 2 · The Evolution of AI</div>
@@ -199,14 +336,13 @@ svg text{font-family:var(--sans)}
     <div class="wave b"><div class="n">WAVE 4</div><h3>Execution</h3><p>Use tools and check the result</p></div>
   </div>
   <aside class="notes">
-    <p>Pause on the fade before speaking.</p>
-    <p>Four waves, each one built on the last. Most of us have only used the first. Over the next few minutes I'll show you one real example of each.</p>
+    <p class="cue">Chapter fade. Pause before speaking.</p>
+    <p>Four waves, each building on the last. Most of us have only used the first. I'll show you a real example of each.</p>
     <p class="next">NEXT: Start with the one we all know.</p>
   </aside>
 </section>
 
-<!-- ================= 08 REAL EXAMPLE ================= -->
-<section class="slide" data-n="8" data-t="65" data-ch="2 · The Evolution of AI">
+<section class="slide" data-n="8" data-t="65">
   <div class="cols">
     <div>
       <h2>AI that answers</h2>
@@ -222,15 +358,276 @@ svg text{font-family:var(--sans)}
   </div>
   <div class="src">Illustrative output. Rosemere House and <i>The Earl's Wager</i> are fictional.</div>
   <aside class="notes">
-    <p>This is the experience most of us know. Read the first draft. It's competent, a little generic.</p>
-    <p>Click: one sentence of feedback. Click: a draft written for people who already love the series.</p>
-    <p>Two minutes, two drafts. The judgment about what goes out is still ours.</p>
+    <p>This is the experience most of us know. The first draft is competent and a little generic.</p>
+    <p class="cue">Click: one sentence of feedback. Click: a draft written for people who already love the series. Click.</p>
+    <p>Two drafts in two minutes. What goes out is still our call.</p>
     <p class="next">NEXT: Now let's give the model something to look at.</p>
   </aside>
 </section>
 
-<!-- ================= 23 STUDY ================= -->
-<section class="slide" data-n="23" data-t="75" data-ch="4 · The Future of Work">
+<section class="slide" data-n="9" data-t="70">
+  <div class="cols">
+    <div>
+      <h2>AI that sees</h2>
+      <p class="sub">Give it six covers. Ask what they have in common, and what doesn't fit.</p>
+    </div>
+    <div>
+      <div class="shelf" id="shelf"></div>
+      <div class="chat">
+        <div class="msg ai b"><span class="lab">What it noticed</span>
+          <ol><li>Title in italic serif, top third, with a thin ornament below.</li>
+          <li>Author name in spaced capitals along the bottom edge.</li>
+          <li>Deep jewel tones with a dark vignette.</li></ol></div>
+        <div class="msg ai b"><span class="lab">The outlier</span><i>An Heiress in Bath</i> uses a pale palette. In this set it reads as contemporary, not Regency.</div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Illustrative output. Covers are mock-ups with fictional titles.</div>
+  <aside class="notes">
+    <p>Now the model can look. These are six covers from our fictional demo catalogue.</p>
+    <p class="cue">Click: it names the conventions a designer would name. Click: it spots the odd one out.</p>
+    <p>A designer still checks that against what readers in the genre expect. But the first pass took seconds.</p>
+    <p class="next">NEXT: Some questions need several steps before there's an answer.</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="10" data-t="75">
+  <div class="cols">
+    <div>
+      <h2>AI that thinks it through</h2>
+      <p class="sub">A real business question, broken into steps you can check.</p>
+    </div>
+    <div class="chat">
+      <div class="msg you">Should we launch a pen name in small-town firefighter romance next year?</div>
+      <div class="msg ai b"><span class="lab">Step 1 · Frame it</span>The decision is entry or no entry in 2027, judged on reader demand, competition and fit with our team.</div>
+      <div class="msg ai b"><span class="lab">Step 2 · Gather evidence</span>New releases, review counts and price points in the subgenre over 12 months, with a source link for each figure.</div>
+      <div class="msg ai b"><span class="lab">Step 3 · Test the assumptions</span>Do our readers cross over from historical romance? That one can't be answered from public data. Run a small test to find out.</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is reasoning: the model works through a question instead of answering in one breath.</p>
+    <p class="cue">Click through the three steps.</p>
+    <p>The best part is step 3. It tells us what it can't know and what we'd have to test ourselves. Always open the source links.</p>
+    <p class="next">NEXT: And now the newest wave. AI that does the work.</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="11" data-t="95">
+  <div class="cols" style="grid-template-columns:500px 1fr;gap:70px">
+    <div>
+      <h2>AI that executes</h2>
+      <p class="sub">Give it a goal and the right tools. It does the steps, then hands you the result.</p>
+    </div>
+    <div class="log">
+      <div class="dim">GOAL  Build the Q1 release calendar and flag conflicts</div>
+      <div class="b">▸ Brief &nbsp;&nbsp;Reading release plan… 34 titles, 9 pen names</div>
+      <div class="b">▸ Tools &nbsp;&nbsp;Cross-checking FairyMail send schedule <span class="ok">✓</span></div>
+      <div class="b">▸ Checks &nbsp;<span class="warn">⚠ Clara Bell: two releases on 12 Mar</span></div>
+      <div class="b">▸ Checks &nbsp;<span class="warn">⚠ Newsletter on 3 Feb promotes an unscheduled title</span></div>
+      <div class="b">▸ Review &nbsp;<span class="ok">Draft calendar ready. 2 issues for your decision.</span></div>
+    </div>
+  </div>
+  <div class="src">Illustrative run. Titles and dates are fictional.</div>
+  <aside class="notes">
+    <p>This is the big shift. A chatbot answers. An agent works: it reads files, uses tools, checks its own output and hands back a result.</p>
+    <p class="cue">Five clicks: brief, tools, checks, checks, review.</p>
+    <p>Notice the finish line is clear. It's done when the calendar exists and the conflicts are flagged. That's the kind of task to start with.</p>
+    <p class="next">NEXT: So how do we know what a tool can really handle?</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="12" data-t="85">
+  <h2>How do we tell what a tool can handle?</h2>
+  <p class="sub">Test it on our own work, not on the demo.</p>
+  <div class="cards c3">
+    <div class="card"><div class="tag">01</div><h3>Same brief</h3><p>Give it exactly what you'd give a colleague.</p></div>
+    <div class="card"><div class="tag">02</div><h3>Known answer</h3><p>Use cases where we already know the right result.</p></div>
+    <div class="card"><div class="tag">03</div><h3>Full time</h3><p>Count elapsed time and the time a person spends reviewing.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Benchmarks and headlines don't tell us much. The number that matters is how well a tool handles our task.</p>
+    <p>Use realistic cases, keep a known answer where you can, and count the review time honestly.</p>
+    <p class="next">NEXT: Do that, and we close the gap between a chatbot and a useful workflow.</p>
+  </aside>
+</section>
+
+<section class="slide statement glow" data-n="13" data-t="75">
+  <h2>Our opportunity is to close the gap</h2>
+  <p class="sub">Between what AI can do today and how we use it.</p>
+  <aside class="notes">
+    <p>If we've only used a chatbot for questions, it makes sense that our idea of AI stops there. Let's see how far it actually goes.</p>
+    <p class="next">NEXT: Start with how we choose tools.</p>
+  </aside>
+</section>
+
+<!-- ============================================================ CHAPTER 3 · THE ART OF THE POSSIBLE -->
+
+<section class="slide chap fade" data-n="14" data-t="70">
+  <div class="big">03</div>
+  <div class="label">Chapter 3 · The Art of the Possible</div>
+  <h2>There is no single AI</h2>
+  <p class="sub">We choose tools for the job, the way we choose writers for a series.</p>
+  <div class="chips" style="margin-top:60px">
+    <span class="chip">Commercial models</span><span class="chip">Open-weight models</span><span class="chip">Specialist tools</span>
+  </div>
+  <div class="chips">
+    <span class="chip ok">Quality</span><span class="chip ok">Cost</span><span class="chip ok">Privacy</span><span class="chip ok">Availability</span>
+  </div>
+  <aside class="notes">
+    <p class="cue">Chapter fade. Pause.</p>
+    <p>There isn't one AI. There are many, from big commercial models to open ones we can run ourselves. We pick per task, on quality, cost, privacy and availability, and we compare them on the same work.</p>
+    <p class="next">NEXT: Let's make the difference tangible.</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="15" data-t="90">
+  <h2>From an idea to a working application</h2>
+  <p class="sub">A release planner, in an afternoon</p>
+  <div class="steps s4">
+    <div class="step b"><div class="n">01</div><h3>Idea</h3><p>Describe the planner in a paragraph.</p></div>
+    <div class="step b"><div class="n">02</div><h3>Prototype</h3><p>Get a working, editable first version.</p></div>
+    <div class="step b"><div class="n">03</div><h3>Test</h3><p>Add a scheduling conflict on purpose.</p></div>
+    <div class="step b"><div class="n">04</div><h3>Review</h3><p>Check it flags the right issue.<br><span style="color:var(--warm)">⚠ 12 Mar: two releases, one pen name</span></p></div>
+  </div>
+  <aside class="notes">
+    <p>A year ago an idea like this meant a project, a budget and a wait. Now anyone in this room can describe a tool and try a working version the same day.</p>
+    <p class="cue">Four clicks.</p>
+    <p>The prototype tells us if the idea is worth building properly. That's the real change: ideas get tested instead of shelved.</p>
+    <p class="next">NEXT: Now imagine a capability far outside the normal workday.</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="16" data-t="90">
+  <div class="world">
+    <svg viewBox="0 0 1020 1080" preserveAspectRatio="xMidYMid slice" aria-label="Illustration of a Regency manor at night">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1A44"/><stop offset=".7" stop-color="#16307A"/><stop offset="1" stop-color="#0A1636"/></linearGradient>
+        <radialGradient id="moon"><stop offset="0" stop-color="#F3F6FF"/><stop offset=".6" stop-color="#CFDBFF"/><stop offset="1" stop-color="#CFDBFF" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#0A1533"/><stop offset=".5" stop-color="#0A1533" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect width="1020" height="1080" fill="url(#sky)"/>
+      <circle cx="790" cy="230" r="90" fill="url(#moon)"/>
+      <g id="manor"></g>
+      <rect width="1020" height="1080" fill="url(#fadeL)"/>
+    </svg>
+    <div class="keys"><span>W</span><span>A</span><span>S</span><span>D</span></div>
+  </div>
+  <div style="max-width:760px">
+    <h2 style="font-size:80px">AI can create interactive worlds</h2>
+    <p class="sub">Type a prompt. Walk around the result.</p>
+    <ul class="list" style="margin-top:60px">
+      <li>Generate an environment from a description</li>
+      <li>Move through it and interact in real time</li>
+      <li>Imagine scouting the manor before writing the ball</li>
+    </ul>
+  </div>
+  <div class="src">Research example: Google DeepMind, Genie 3: a new frontier for world models (5 Aug 2025). Image: illustration of a fictional setting.</div>
+  <aside class="notes">
+    <p>In 2025 Google DeepMind showed Genie 3: type a description and get a world you can walk around and interact with, in real time.</p>
+    <p>Now picture an Author Manager walking through the manor where book three takes place, deciding where the ballroom is before the writer starts.</p>
+    <p>It's a research demonstration, not a tool we can buy today. But this is where things are heading.</p>
+    <p>Source: deepmind.google/blog/genie-3-a-new-frontier-for-world-models/</p>
+    <p class="next">NEXT: For a book, another possibility is a short film.</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="17" data-t="65">
+  <h2>From imagination to cinema</h2>
+  <p class="sub">A book trailer starts with choices about the story.</p>
+  <div class="steps s3">
+    <div class="step"><div class="n">01</div><h3>Choose the moments</h3><p>The scenes that carry the premise.</p></div>
+    <div class="step"><div class="n">02</div><h3>Make them move</h3><p>Imagery, motion, narration and music.</p></div>
+    <div class="step"><div class="n">03</div><h3>Cut it together</h3><p>Forty-five seconds a reader will remember.</p></div>
+  </div>
+  <aside class="notes">
+    <p class="cue">When the trailer for <i>His Accidental Duchess</i> by Sally Vixen is ready, it plays here. Until then, describe it and advance.</p>
+    <p>A trailer used to mean a studio budget. Now it starts with the choices we already make every day: which moments carry the story.</p>
+    <p class="next">NEXT: Some uses depend on a completely different kind of feedback.</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="18" data-t="85">
+  <div class="cols" style="grid-template-columns:780px 1fr">
+    <div>
+      <h2>AI as a problem solver</h2>
+      <p class="sub">AlphaEvolve proposes solutions, tests them automatically and builds on the best.</p>
+    </div>
+    <div class="loop">
+      <svg viewBox="0 0 760 620" style="position:absolute;inset:0" fill="none" stroke="rgba(169,196,255,.35)" stroke-width="3">
+        <path d="M300 120 C 470 60, 600 150, 610 270" marker-end="url(#ar)"/>
+        <path d="M560 470 C 470 590, 300 590, 220 500" marker-end="url(#ar)"/>
+        <path d="M130 360 C 90 260, 120 170, 190 130" marker-end="url(#ar)"/>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="rgba(169,196,255,.6)" stroke="none"/></marker></defs>
+      </svg>
+      <div class="node b" style="left:40px;top:0"><div class="dot">1</div><h3>Generate</h3><p>Propose candidate algorithms</p></div>
+      <div class="node b" style="left:460px;top:250px"><div class="dot">2</div><h3>Evaluate</h3><p>Score each one automatically</p></div>
+      <div class="node b" style="left:20px;top:370px"><div class="dot">3</div><h3>Iterate</h3><p>Build on the strongest</p></div>
+    </div>
+  </div>
+  <div class="src">Research example: Google DeepMind, AlphaEvolve: a Gemini-powered coding agent for designing advanced algorithms (14 May 2025).</div>
+  <aside class="notes">
+    <p>Google DeepMind's AlphaEvolve finds better algorithms by generating thousands of candidates and scoring each one automatically.</p>
+    <p class="cue">Three clicks: generate, evaluate, iterate.</p>
+    <p>For us: imagine testing hundreds of release schedules against our real constraints and keeping the best. It works whenever we can score the options.</p>
+    <p>Source: deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/</p>
+    <p class="next">NEXT: That changes what we ask an AI to do.</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="19" data-t="75">
+  <h2>Chatbots and agents</h2>
+  <p class="sub">Two ways to use AI</p>
+  <div class="cards">
+    <div class="card b"><div class="tag">Chatbot</div><h3>You ask</h3><p>You ask a question and carry the answer into your work.</p></div>
+    <div class="card hl b"><div class="tag">Agent</div><h3>You delegate</h3><p>You set a goal. It works with approved tools. You review what it did.</p></div>
+  </div>
+  <aside class="notes">
+    <p class="cue">Click: chatbot. Click: agent.</p>
+    <p>Most of us are on the left. The real gains are on the right, where the AI does the steps and we do the judging.</p>
+    <p class="next">NEXT: Think for a moment about a problem that used to be out of reach.</p>
+  </aside>
+</section>
+
+<section class="slide statement glow" data-n="20" data-t="65">
+  <h2>What would you build if you could test the idea yourself?</h2>
+  <aside class="notes">
+    <p>Think of something you know would help, but never had the time or the technical support to try.</p>
+    <p>Hold that thought. Now let's talk about what this means for the people doing the work.</p>
+  </aside>
+</section>
+
+<!-- ============================================================ CHAPTER 4 · THE FUTURE OF WORK -->
+
+<section class="slide chap fade" data-n="21" data-t="55">
+  <div class="big">04</div>
+  <div class="label">Chapter 4 · The Future of Work</div>
+  <h2>The human side of AI</h2>
+  <p class="sub">What changes for the people who make our books?</p>
+  <aside class="notes">
+    <p class="cue">Chapter fade. Pause.</p>
+    <p>Before we talk about tools for Cobalt Fairy, I want to talk about the people using them.</p>
+    <p>When you hear "AI at work", some of you hear a question about your job. Others wonder about their creative voice, or who catches the mistakes. Those are fair questions. Let's take them one at a time.</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="22" data-t="85">
+  <h2>More room to explore</h2>
+  <p class="sub">An Author Manager planning a Regency romance</p>
+  <div class="cards">
+    <div class="card b"><div class="tag">AI suggests</div><h3>Three ways</h3><p>to resolve the same conflict, with the trade-offs of each.</p></div>
+    <div class="card hl b"><div class="tag">The Author Manager decides</div><h3>The right one</h3><p>the version that fits the pen name, earns the ending and leaves the writer room to work.</p></div>
+  </div>
+  <aside class="notes">
+    <p>"Imagine an ending that reads well but feels too easy. AI can suggest three ways the characters could earn it.</p>
+    <p class="cue">Click.</p>
+    <p>The Author Manager knows which one belongs in this series, and why."</p>
+    <p class="cue">Click.</p>
+    <p>More options is useful. Taste, which comes from knowing the books and the readers, is what picks the right one.</p>
+    <p class="next">NEXT: That help is only valuable if we know when the tool gets it wrong.</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="23" data-t="75">
   <h2>Performance depends on the task</h2>
   <p class="sub">A randomized experiment with 758 consultants at Boston Consulting Group, using GPT-4</p>
   <div class="panels">
@@ -253,33 +650,297 @@ svg text{font-family:var(--sans)}
   </div>
   <div class="src">Source: Dell'Acqua, McFowland, Mollick et al., "Navigating the Jagged Technological Frontier", <i>Organization Science</i> (2026). doi.org/10.1287/orsc.2025.21838. First released as HBS Working Paper 24-013 (2023).</div>
   <aside class="notes">
-    <p>Click: on the tasks AI was good at, consultants did more, faster, and the work was rated over 40% better.</p>
-    <p>Click: on one task designed to sit just outside what AI could do, the AI groups were 19 points less likely to get it right. They trusted a confident wrong answer.</p>
-    <p>The lesson isn't "use it" or "don't use it". It's know which side of the line your task is on. That's what our pilots will measure.</p>
+    <p class="cue">Click: on tasks AI was good at, consultants did more, faster, and the work was rated over 40% better.</p>
+    <p class="cue">Click: on one task designed to sit just outside what AI could do, the AI groups were 19 points less likely to get it right. They trusted a confident wrong answer.</p>
+    <p>The lesson isn't "use it" or "don't". It's to know which side of the line your task is on. That's what our pilots will measure.</p>
     <p class="next">NEXT: So we decide in advance what the tool does and where a person takes over.</p>
   </aside>
 </section>
 
-<!-- ================= 35 PULSE ================= -->
-<section class="slide light" data-n="35" data-t="175" data-ch="6 · Live Demonstrations">
-  <h2>The ranking changes at 30 days</h2>
-  <div class="pulse-top">
-    <div class="seg" id="pmode">
-      <button data-m="obs">Observed to date</button>
-      <button data-m="f30" class="on">First 30 days, per release</button>
-    </div>
-    <button class="ghost" id="srcbtn">Show source rows</button>
+<section class="slide" data-n="24" data-t="85">
+  <h2>Set the limits before the workflow runs</h2>
+  <p class="sub">Example: a manuscript continuity check. The heroine is 24 in chapter 2 and 27 in chapter 5, a month later.</p>
+  <div class="steps s3">
+    <div class="step b"><div class="n">01 · ACCESS</div><h3>Approved inputs</h3><p>Only approved text and the series bible, in tools approved for unpublished work.</p></div>
+    <div class="step b"><div class="n">02 · EVIDENCE</div><h3>Show both passages</h3><p>Every flag quotes the lines behind it. No quote, no flag.</p></div>
+    <div class="step b"><div class="n">03 · APPROVAL</div><h3>A person decides</h3><p>The Author Manager reviews every proposed change. Error, new point of view, or deliberate?</p></div>
   </div>
-  <div class="bars" id="pbars"></div>
-  <div class="mode-note" id="pnote"></div>
-  <div class="sheet" id="sheet"><h4><span>Source rows · 13 releases</span><button class="ghost" id="srcclose">Close</button></h4><table id="srctable"></table></div>
+  <aside class="notes">
+    <p>This is our rule for every workflow, stated once.</p>
+    <p class="cue">Click: what it can see. Click: what it must show. Click: who decides.</p>
+    <p>Unpublished manuscripts only go into tools we've approved. A flag starts a review. It never makes the decision.</p>
+    <p class="next">NEXT: These boundaries matter for the people doing the work too.</p>
+  </aside>
+</section>
+
+<section class="slide statement" data-n="25" data-t="115">
+  <h2>What does this mean for our jobs?</h2>
+  <p class="sub">The people doing the work will shape how it changes.</p>
+  <aside class="notes">
+    <p>"I know some of you are wondering what this means for your work. I'll be straight with you.</p>
+    <p>Some tasks will take less time. Some may disappear, and that will change some responsibilities. We're still learning which uses really help at Cobalt Fairy.</p>
+    <p>So I want the people who know each job to decide what we test, where we draw the lines and what good looks like."</p>
+    <p class="cue">Pause.</p>
+    <p>Example: gathering examples for editorial feedback may get much faster. The manager still decides what to ask the writer to change.</p>
+    <p>Invite questions during the discussion.</p>
+  </aside>
+</section>
+
+<section class="slide statement glow" data-n="26" data-t="65">
+  <h2>Which part of your work would you change first?</h2>
+  <p class="sub">Think of one task from the past week.</p>
+  <aside class="notes">
+    <p class="cue">Ten seconds of silence.</p>
+    <p>Make it specific: hunting for a detail across a series, or turning pages of notes into feedback. Hold on to it. You'll need it for the 30-day challenge.</p>
+    <p class="next">NEXT: Let's start with the people who make creative and commercial decisions across several pen names.</p>
+  </aside>
+</section>
+
+<!-- ============================================================ CHAPTER 5 · REIMAGINING OUR BUSINESS -->
+
+<section class="slide chap fade" data-n="27" data-t="80">
+  <div class="big">05</div>
+  <div class="label">Chapter 5 · Reimagining Our Business</div>
+  <h2>A week in the life of an Author Manager</h2>
+  <p class="sub">Around three pen names each</p>
+  <div class="steps s3" style="margin-top:80px">
+    <div class="step b"><div class="n">01</div><h3>Shape the stories</h3><p>Develop storylines and plots.</p></div>
+    <div class="step b"><div class="n">02</div><h3>Work with writers</h3><p>Brief ghostwriters and give feedback.</p></div>
+    <div class="step b"><div class="n">03</div><h3>Read the market</h3><p>Use trends and sales as context.</p></div>
+  </div>
+  <aside class="notes">
+    <p class="cue">Chapter fade. Pause.</p>
+    <p>Author Managers have real creative influence. They develop plots, guide ghostwriters, and read the market and the sales for their own pen names.</p>
+    <p class="cue">Three clicks.</p>
+    <p>The questionnaire asks where that work has friction. Your answers will decide what we try first.</p>
+    <p class="next">NEXT: Where could those decisions get better inputs?</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="28" data-t="105">
+  <h2>See the signals behind a pen name</h2>
+  <p class="sub">Two ideas to support commercial judgment</p>
+  <div class="cards">
+    <div class="card b"><div class="tag">Cobalt Pulse</div><h3>Fair comparisons</h3><p>Compare releases over the same time window, and open the rows behind every result.</p></div>
+    <div class="card b"><div class="tag">Cobalt Market Lens</div><h3>Dated trends</h3><p>Collect dated examples of genre trends and propose a small test.</p></div>
+  </div>
+  <aside class="notes">
+    <p>These are concept names, candidates to test.</p>
+    <p class="cue">Click: Pulse shows where an author, launch or group of releases deserves a closer look, with the data underneath.</p>
+    <p class="cue">Click: Market Lens surfaces ideas, like a trope that's growing, from dated public or licensed sources. The manager decides if it fits the readers and the author's voice.</p>
+    <p class="next">NEXT: Now imagine an assistant that joins earlier, while the story is still taking shape.</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="29" data-t="95">
+  <h2>Develop plots and check continuity</h2>
+  <p class="sub">Two uses inside the creative process</p>
+  <div class="cards">
+    <div class="card b"><div class="tag">Cobalt Muse</div><h3>Alternative plot turns</h3><p>Explore different routes through a difficult scene, measured against the pen name's brief.</p></div>
+    <div class="card b"><div class="tag">Cobalt Universe</div><h3>Series memory</h3><p>Ask any question about the series and get the answer with the original passages cited.</p></div>
+  </div>
+  <aside class="notes">
+    <p class="cue">Click: Muse. Take a hard scene and ask for different ways to keep the character's intention.</p>
+    <p class="cue">Click: Universe. "What colour were Harriet's eyes in book one, and where was the ball?" Answered in seconds, with the page.</p>
+    <p class="next">NEXT: The next step is turning those observations into notes a writer can act on.</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="30" data-t="85">
+  <h2>Make writer feedback actionable</h2>
+  <p class="sub">Cobalt Editorial: group observations by issue and quote the passages</p>
+  <div class="cards" style="align-items:stretch">
+    <div class="note vague"><span class="lab">Before</span><q>Make the pacing better in the middle.</q></div>
+    <div class="note sharp"><span class="lab" style="color:var(--pale)">After</span>Tension drops in chapter 9 after the proposal scene: three chapters pass with no new obstacle. <q>She folded the letter and thought no more of it.</q> Consider bringing the letter's consequence forward.</div>
+  </div>
+  <p class="sub" style="font-size:30px;margin-top:50px">The Author Manager has the final say on every note that goes to the writer.</p>
+  <aside class="notes">
+    <p>Left: the note writers dread. Right: a note they can act on, with where, why and a quoted passage.</p>
+    <p>The tool drafts. The manager owns the message and the relationship with the writer.</p>
+    <p class="next">NEXT: The same idea works across the whole company.</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="31" data-t="85">
+  <h2>Applications across the company</h2>
+  <p class="sub">Publishing and FairyMail</p>
+  <div class="cards">
+    <div class="card"><div class="tag">Publishing operations</div><h3>Release economics</h3><p>Check the economics of each release, and surface possible manuscript similarities for review.</p></div>
+    <div class="card"><div class="tag">FairyMail</div><h3>Smarter campaigns</h3><p>Propose audience segments and test campaign variants against clicks and unsubscribes.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Same principles everywhere: clear owner, real evidence, fair comparison. A similarity flag goes to a reviewer. A FairyMail test needs a fair control group.</p>
+    <p class="next">NEXT: Let's pick one small example we can actually watch working.</p>
+  </aside>
+</section>
+
+<section class="slide statement" data-n="32" data-t="90">
+  <h2>Start with one decision we can test</h2>
+  <p class="sub">Which pen name deserves a closer look after launch?</p>
+  <aside class="notes">
+    <p>We'll demonstrate Pulse with a simple test. Can it answer the question accurately, show its inputs, and stay within the permissions we set?</p>
+    <p>Ask the room to watch how we check the answer.</p>
+    <p class="next">NEXT: Here are the three pen names we'll use.</p>
+  </aside>
+</section>
+
+<!-- ============================================================ CHAPTER 6 · LIVE DEMONSTRATIONS -->
+
+<section class="slide chap fade" data-n="33" data-t="100">
+  <div class="big">06</div>
+  <div class="label">Chapter 6 · Live Demonstration</div>
+  <h2>Cobalt Pulse</h2>
+  <p class="sub" style="font-size:52px;color:#fff;font-family:var(--serif);margin-top:50px">Which of our three pen names is performing best?</p>
+  <div class="chips" style="margin-top:60px">
+    <span class="chip ok">View rows</span><span class="chip ok">Calculate</span>
+    <span class="chip no">Send</span><span class="chip no">Edit</span><span class="chip no">Publish</span>
+  </div>
+  <div class="src">Cobalt Pulse rehearsal dataset: three fictional pen names, 13 fictional releases.</div>
+  <aside class="notes">
+    <p class="cue">Chapter fade. Pause.</p>
+    <p>Ask the question exactly as written and leave it open. Don't hint at the right comparison.</p>
+    <p>Pulse here is read-only. It can look and calculate. It can't send, edit or publish.</p>
+    <p class="cue">The demo runs inside the deck, offline. If you also show a live model, use only this fictional dataset and no write connectors, and say which mode the room is seeing.</p>
+    <p>Optional live prompt: "Using only these rows, calculate average first-30-day revenue per release by pen name. Show the totals, denominators and calculation. Explain why the observed-to-date totals answer a different question. Treat the sample as read-only."</p>
+  </aside>
+</section>
+
+<section class="slide light" data-n="34" data-t="160">
+  <h2>Which pen name wins on total revenue?</h2>
+  <div class="pulse" data-mode="obs">
+    <div class="bars"></div>
+    <div class="claim b"><div class="ai"><b>AI SUMMARY</b>"Ashford Lane is our strongest launch performer."</div><div class="ask">What went into that claim?</div></div>
+  </div>
+  <div class="src">Cobalt Pulse rehearsal dataset. All pen names, titles and figures are fictional. Revenue observed to 4 December 2026.</div>
+  <aside class="notes">
+    <p>Ask the room to vote first: which pen name is performing best?</p>
+    <p class="cue">Three clicks, one row at a time: Ashford $24,000, Clara Bell $20,400, Rosemere $18,900.</p>
+    <p class="cue">Click: the AI summary. Read it out loud.</p>
+    <p>Ask: what went into that claim? Look at the grey line under each figure: six releases against three, and books on sale for very different lengths of time.</p>
+    <p class="next">NEXT: What happens if we keep the window and the unit the same?</p>
+  </aside>
+</section>
+
+<section class="slide light" data-n="35" data-t="175">
+  <h2>The ranking changes at 30 days</h2>
+  <div class="pulse" data-mode="f30" data-toggle>
+    <div class="pulse-top">
+      <div class="seg"><button data-m="obs">Observed to date</button><button data-m="f30">First 30 days, per release</button></div>
+      <button class="ghost srcbtn">Show source rows</button>
+    </div>
+    <div class="bars"></div>
+    <div class="mode-note"></div>
+    <div class="sheet"><h4><span>Source rows · 13 releases · read-only</span><button class="ghost srcclose">Close</button></h4><table></table></div>
+  </div>
   <div class="src">Cobalt Pulse rehearsal dataset. All pen names, titles and figures are fictional. Read-only: no sending, editing or publishing.</div>
   <aside class="notes">
-    <p>Same data, a fair question: hold the window at 30 days and the unit at one release.</p>
-    <p>Click through the rows. Rosemere: $14,100 across three releases is $4,700 each. Ashford drops to last.</p>
-    <p>Open "Show source rows" and point at Rosemere's three books. Every number on screen traces back to a row.</p>
+    <p>Same data, fair question: every book gets the same window, its first 30 days, and the unit is one release.</p>
+    <p class="cue">Three clicks: Rosemere $4,700, Clara Bell $3,500, Ashford $2,900. The ranking flips.</p>
+    <p class="cue">Click "Show source rows". Point at Rosemere's three books: $14,100 ÷ 3 = $4,700. Every figure traces back to a row. Toggle "Observed to date" to show the flip again.</p>
     <p>Three releases is a hypothesis, not a verdict.</p>
-    <p class="next">NEXT: So what do we do with that?</p>
+    <p class="next">NEXT: So what can we responsibly do with that?</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="36" data-t="225">
+  <h2>A good result gives us a better question</h2>
+  <p class="sub">Check the evidence before acting</p>
+  <div class="cards">
+    <div class="card"><div class="tag">Investigate</div><h3>What did Rosemere's launches share?</h3><p>Release timing, audience size, campaign support.</p></div>
+    <div class="card hl"><div class="tag">Decide</div><h3>The manager chooses</h3><p>Review the rows, then decide whether to run a small follow-up test.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Ask the room for its next question. Take one or two answers.</p>
+    <p>Recap what we checked: same window, same unit, exact denominators, source rows.</p>
+    <p>What else could explain it? Promotion, timing, audience size. The team decides if there's enough evidence to test an idea.</p>
+    <p class="cue">Fallback: if anything fails, slides 34 and 35 work as plain slides with the same reveal.</p>
+    <p class="next">NEXT: We can bring the same discipline to every idea in this room.</p>
+  </aside>
+</section>
+
+<!-- ============================================================ CHAPTER 7 · THE 2027 AI STRATEGY -->
+
+<section class="slide chap fade" data-n="37" data-t="55">
+  <div class="big">07</div>
+  <div class="label">Chapter 7 · The 2027 AI Strategy</div>
+  <h2>Our ambition for 2027</h2>
+  <p class="sub" style="font-size:54px;color:#fff;font-family:var(--serif);margin-top:44px">Every team tests a better way to do part of its work.</p>
+  <aside class="notes">
+    <p class="cue">Chapter fade. Pause.</p>
+    <p>"In 2027 I want us to get good at testing useful ideas, everywhere in Cobalt Fairy. We already have the people who understand our books, our readers and our business. The plan starts with the problems you see every day."</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="38" data-t="85">
+  <h2>Five commitments</h2>
+  <div class="steps s5">
+    <div class="step b"><div class="n">01</div><h3>Start with a real problem</h3><p>One that recurs.</p></div>
+    <div class="step b"><div class="n">02</div><h3>Make time to learn</h3><p>Time to test is part of the job.</p></div>
+    <div class="step b"><div class="n">03</div><h3>Set permissions</h3><p>Decide access and review points first.</p></div>
+    <div class="step b"><div class="n">04</div><h3>Measure honestly</h3><p>Compare with how we work today.</p></div>
+    <div class="step b"><div class="n">05</div><h3>Scale what works</h3><p>Expand the workflows that earn it.</p></div>
+  </div>
+  <aside class="notes">
+    <p class="cue">Five clicks.</p>
+    <p>Example: a manuscript check is a real, recurring task. It gets approved samples and a reviewer. We compare confirmed issues, misses and total time, review included. The management team uses that evidence to decide whether it goes further.</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="39" data-t="80">
+  <h2>How we'll work through 2027</h2>
+  <p class="sub">Each stage ends with a decision</p>
+  <div class="steps s4">
+    <div class="step b"><div class="n">LEARN</div><h3>Find the friction</h3><p>Use the questionnaire to find recurring pain.</p></div>
+    <div class="step b"><div class="n">PILOT</div><h3>Owner + baseline</h3><p>Every trial gets an owner and a starting measurement.</p></div>
+    <div class="step b"><div class="n">REVIEW</div><h3>With the team</h3><p>Check results with the people who do the work.</p></div>
+    <div class="step b"><div class="n">EXPAND</div><h3>Keep what's proven</h3><p>Roll out, and write down the conditions it needs.</p></div>
+  </div>
+  <aside class="notes">
+    <p class="cue">Update before the summit: questionnaire results, pilot owners, milestones.</p>
+    <p>The questionnaire is out. We'll group the answers by task, choose a few first experiments, give each an owner, and agree up front what would justify rolling it out wider.</p>
+    <p class="cue">Four clicks.</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="40" data-t="100">
+  <h2>The 30-day AI Challenge</h2>
+  <p class="sub">Starting tomorrow</p>
+  <div class="steps s3">
+    <div class="step"><div class="n">01</div><h3>Pick one task</h3><p>Something you do every week.</p></div>
+    <div class="step"><div class="n">02</div><h3>Run one test</h3><p>Write down how you do it today, then try it with AI under your supervision.</p></div>
+    <div class="step"><div class="n">03</div><h3>Share what happened</h3><p>An example, the time it took, and what you'd change next.</p></div>
+  </div>
+  <aside class="notes">
+    <p>"Within 30 days, pick one recurring task, write down how you do it today, and try one supervised use of AI. Bring back one example: what it cost you in time, where it helped, and where it still needed your judgment."</p>
+    <p>Example: checking a series detail across two passages.</p>
+    <p>A failed test with a clear explanation is just as valuable. We learn from both.</p>
+    <p class="cue">Mention where to share results, once that channel is set.</p>
+  </aside>
+</section>
+
+<section class="slide" data-n="41" data-t="100">
+  <h2>What makes us keep a pilot?</h2>
+  <p class="sub">We judge it against how we work today</p>
+  <div class="steps s4">
+    <div class="step b"><div class="n">QUALITY</div><h3>Accepted vs missed</h3><p>Count the outputs we used and the misses that mattered.</p></div>
+    <div class="step b"><div class="n">TIME</div><h3>End to end</h3><p>Setup, running and review.</p></div>
+    <div class="step b"><div class="n">COST</div><h3>All of it</h3><p>Tool spend and review effort.</p></div>
+    <div class="step b"><div class="n">REPEAT USE</div><h3>Do people choose it?</h3><p>The best signal: the team keeps using it.</p></div>
+  </div>
+  <aside class="notes">
+    <p class="cue">Four clicks.</p>
+    <p>For a continuity checker: count the real flags and the important misses on a known set. For Pulse: check the figures and time how long it takes to trace the rows.</p>
+    <p>Set the baseline before testing. Then iterate, scale or stop.</p>
+  </aside>
+</section>
+
+<section class="slide statement glow" data-n="42" data-t="60">
+  <div class="dust" id="dust2"></div>
+  <h2>The next chapter is ours to write.</h2>
+  <aside class="notes">
+    <p>"The future of Cobalt Fairy isn't artificial intelligence. It's us. The people in this room, who know our books, work with our writers and understand our readers.</p>
+    <p>I can't wait to see what you try first. Thank you."</p>
+    <p class="cue">Pause. Then open to questions.</p>
   </aside>
 </section>
 
@@ -303,93 +964,114 @@ svg text{font-family:var(--sans)}
 
 <script>
 // ---------- data ----------
-const FIN = [ // USD millions
-  {y:'2023',rev:1.61,np:1.03},{y:'2024',rev:2.34,np:1.56},{y:'2025',rev:2.79,np:1.70},{y:'2026E',rev:3.13,np:2.11,est:true}];
-
-const PULSE = [ // pen, title, release, first-30-day $, observed-to-date $
+const FIN=[{y:'2023',rev:1.61,np:1.03},{y:'2024',rev:2.34,np:1.56},{y:'2025',rev:2.79,np:1.70},{y:'2026E',rev:3.13,np:2.11,est:true}];
+const ASOF='2026-12-04';
+const PULSE=[ // pen name, title, release date, first-30-day revenue, observed-to-date revenue (USD, fictional)
   ['Ashford Lane','A Duke for Midwinter','2026-02-10',3100,4600],
   ['Ashford Lane','The Wallflower Gambit','2026-03-24',2700,4100],
-  ['Ashford Lane','Lord Hale\'s Last Season','2026-05-05',3300,4500],
+  ['Ashford Lane',"Lord Hale's Last Season",'2026-05-05',3300,4500],
   ['Ashford Lane','An Heiress in Bath','2026-06-16',2600,3700],
-  ['Ashford Lane','The Viscount\'s Ledger','2026-08-04',3000,3900],
-  ['Ashford Lane','A Scandal at Almack\'s','2026-09-15',2700,3200],
+  ['Ashford Lane',"The Viscount's Ledger",'2026-08-04',3000,3900],
+  ['Ashford Lane',"A Scandal at Almack's",'2026-09-15',2700,3200],
   ['Clara Bell','The Governess Gamble','2026-03-03',3600,5600],
   ['Clara Bell','Kiss Me at Vauxhall','2026-05-12',3300,5000],
   ['Clara Bell','The Marquess Next Door','2026-07-21',3700,5200],
   ['Clara Bell','Miss Pemberton Objects','2026-09-29',3400,4600],
-  ['Rosemere House','The Earl\'s Wager','2026-06-02',4500,6300],
+  ['Rosemere House',"The Earl's Wager",'2026-06-02',4500,6300],
   ['Rosemere House','A Rake Reformed','2026-08-18',4900,6600],
   ['Rosemere House','The Duchess Deception','2026-10-27',4700,6000],
 ];
+const COVERS=[ // title, author, background
+  ['The Governess Gamble','Clara Bell','linear-gradient(160deg,#5B1630,#2A0A18)'],
+  ["The Earl's Wager",'Rosemere House','linear-gradient(160deg,#173D5C,#08192B)'],
+  ['A Duke for Midwinter','Ashford Lane','linear-gradient(160deg,#1E4A3A,#0A2019)'],
+  ['An Heiress in Bath','Ashford Lane','linear-gradient(160deg,#F3E6DA,#D9C6B8)'],
+  ['Kiss Me at Vauxhall','Clara Bell','linear-gradient(160deg,#4A2466,#1C0B2A)'],
+  ['A Rake Reformed','Rosemere House','linear-gradient(160deg,#6A3A12,#2B1505)'],
+];
 
 // ---------- helpers ----------
-const $ = (q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
-const usd = n=>'$'+n.toLocaleString('en-US');
-const params = new URLSearchParams(location.search);
-const MODE = params.has('presenter')?'presenter':params.has('print')?'print':'show';
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const days=d=>Math.round((new Date(ASOF)-new Date(d))/864e5);
+const params=new URLSearchParams(location.search);
+const MODE=params.has('presenter')?'presenter':params.has('print')?'print':'show';
+const CHAPTERS=[[1,'The Foundation'],[7,'The Evolution of AI'],[14,'The Art of the Possible'],[21,'The Future of Work'],[27,'Reimagining Our Business'],[33,'Live Demonstration'],[37,'The 2027 AI Strategy']];
 
-// ---------- slide builders ----------
-(function dust(){ // deterministic sparkles on the cover
-  let s=7; const r=()=>(s=(s*16807)%2147483647)/2147483647, d=$('#dust'); if(!d) return;
-  for(let k=0;k<110;k++){const i=document.createElement('i'),z=r()<.85?2+r()*2:4+r()*3;
-    const x=40+r()*60, y=r()*100; // denser on the right, around the glow
-    Object.assign(i.style,{left:x+'%',top:y+'%',width:z+'px',height:z+'px',animationDelay:(-r()*4)+'s',animationDuration:(3+r()*4)+'s'});
-    d.appendChild(i);}
-})();
+// ---------- builders ----------
+function dust(el,seed,count,x0){ if(!el) return; let s=seed; const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let k=0;k<count;k++){const i=document.createElement('i'),z=r()<.85?2+r()*2:4+r()*3;
+    Object.assign(i.style,{left:(x0+r()*(100-x0))+'%',top:r()*100+'%',width:z+'px',height:z+'px',animationDelay:(-r()*4)+'s',animationDuration:(3+r()*4)+'s'});
+    el.appendChild(i);} }
+dust($('#dust'),7,110,40); dust($('#dust2'),11,80,0);
 
 (function chart2(){
-  const svg=$('#chart2'); if(!svg) return;
-  const W=1150,H=640,L=90,B=560,T=90,max=3.5,bw=92,gap=4,grp=bw*2+gap,step=(W-L-40)/4;
-  const y=v=>B-(v/max)*(B-T); let h='';
-  h+='<defs>'+['#2F5BEA','#8FB0F7'].map((c,k)=>`<pattern id="hatch${k}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="${c}"/><rect width="5" height="12" fill="#fff" opacity=".45"/></pattern>`).join('')+'</defs>';
+  const svg=$('#chart2'),W=1150,B=560,T=90,L=90,max=3.5,bw=92,gap=4,grp=bw*2+gap,step=(W-L-40)/4,y=v=>B-(v/max)*(B-T);
+  let h='<defs>'+['#2F5BEA','#8FB0F7'].map((c,k)=>`<pattern id="hatch${k}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="${c}"/><rect width="5" height="12" fill="#fff" opacity=".45"/></pattern>`).join('')+'</defs>';
   for(let v=0;v<=3;v++) h+=`<line x1="${L}" x2="${W-20}" y1="${y(v)}" y2="${y(v)}" stroke="#DCE2F0" stroke-width="${v?1:2}"/><text x="${L-18}" y="${y(v)+8}" text-anchor="end" font-size="22" fill="#59627E">$${v}M</text>`;
-  const bar=(x,v,c,est)=>{const top=y(v),r=4;
-    const p=`M${x},${B} V${top+r} Q${x},${top} ${x+r},${top} H${x+bw-r} Q${x+bw},${top} ${x+bw},${top+r} V${B} Z`;
-    return `<path d="${p}" fill="${est?`url(#hatch${c==='#2F5BEA'?0:1})`:c}"/><text x="${x+bw/2}" y="${top-14}" text-anchor="middle" font-size="26" font-weight="600" fill="#0B1636">$${v.toFixed(2)}M</text>`;};
+  const bar=(x,v,k,est)=>{const c=['#2F5BEA','#8FB0F7'][k],top=y(v),r=4;
+    return `<path d="M${x},${B} V${top+r} Q${x},${top} ${x+r},${top} H${x+bw-r} Q${x+bw},${top} ${x+bw},${top+r} V${B} Z" fill="${est?`url(#hatch${k})`:c}"/><text x="${x+bw/2}" y="${top-14}" text-anchor="middle" font-size="26" font-weight="600" fill="#0B1636">$${v.toFixed(2)}M</text>`;};
   FIN.forEach((d,i)=>{const x=L+step*i+(step-grp)/2;
-    h+=bar(x,d.rev,'#2F5BEA',d.est)+bar(x+bw+gap,d.np,'#8FB0F7',d.est);
-    h+=`<text x="${x+grp/2}" y="${B+44}" text-anchor="middle" font-size="26" fill="#0B1636" font-weight="${d.est?400:600}">${d.y}</text>`;});
+    h+=bar(x,d.rev,0,d.est)+bar(x+bw+gap,d.np,1,d.est)+`<text x="${x+grp/2}" y="${B+44}" text-anchor="middle" font-size="26" fill="#0B1636" font-weight="${d.est?400:600}">${d.y}</text>`;});
   h+=`<rect x="${L}" y="14" width="22" height="22" rx="4" fill="#2F5BEA"/><text x="${L+34}" y="33" font-size="24" fill="#0B1636">Revenue</text>`;
   h+=`<rect x="${L+170}" y="14" width="22" height="22" rx="4" fill="#8FB0F7"/><text x="${L+204}" y="33" font-size="24" fill="#0B1636">Net profit</text>`;
   h+=`<text x="${L+380}" y="33" font-size="22" fill="#59627E">Hatched = estimate · USD millions</text>`;
   svg.innerHTML=h;
 })();
 
-(function pulse(){
-  const box=$('#pbars'); if(!box) return;
-  const pens=['Rosemere House','Clara Bell','Ashford Lane'];
-  const agg=pens.map(p=>{const r=PULSE.filter(x=>x[0]===p);return{p,n:r.length,f30:r.reduce((a,x)=>a+x[3],0),obs:r.reduce((a,x)=>a+x[4],0)}});
-  box.innerHTML=agg.map(a=>`<div class="row b" data-p="${a.p}"><div class="nm">${a.p}</div><div class="track"><div class="fill"></div></div><div class="val"></div></div>`).join('');
-  let mode='f30';
-  const draw=()=>{
-    const v=a=>mode==='f30'?a.f30/a.n:a.obs, mx=Math.max(...agg.map(v))*1.08;
-    const order=[...agg].sort((a,b)=>v(b)-v(a));
-    agg.forEach(a=>{const row=$(`.row[data-p="${a.p}"]`,box);
-      row.style.order=order.indexOf(a);
-      $('.fill',row).style.width=(v(a)/mx*100)+'%';
-      $('.val',row).innerHTML=usd(v(a))+`<span class="calc">${mode==='f30'?`${usd(a.f30)} ÷ ${a.n}`:`${a.n} releases, any time on sale`}</span>`;});
-    $('#pnote').textContent=mode==='f30'?'Same window for every book: its first 30 days. Same unit: one release.':'Different release counts and different time on sale. This answers a different question.';
-    $$('#pmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
-  };
-  $$('#pmode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw()});
-  let t='<tr><th>Pen name</th><th>Title</th><th>Released</th><th class="r">First 30 days</th><th class="r">Observed to date</th></tr>';
-  pens.forEach(p=>{PULSE.filter(x=>x[0]===p).forEach(x=>t+=`<tr><td>${x[0]}</td><td><i>${x[1]}</i></td><td>${x[2]}</td><td class="r">${usd(x[3])}</td><td class="r">${usd(x[4])}</td></tr>`);
-    const a=agg.find(a=>a.p===p); t+=`<tr class="sum"><td>${p}</td><td>${a.n} releases</td><td></td><td class="r">${usd(a.f30)} · avg ${usd(a.f30/a.n)}</td><td class="r">${usd(a.obs)}</td></tr>`;});
-  $('#srctable').innerHTML=t;
-  $('#srcbtn').onclick=()=>$('#sheet').classList.add('open');
-  $('#srcclose').onclick=()=>$('#sheet').classList.remove('open');
-  draw();
+$('#shelf').innerHTML=COVERS.map(([t,a,bg])=>{const pale=bg.includes('#F3E6DA');
+  return `<div class="bk" style="background:${bg};color:${pale?'#5A4636':'#FFF6E6'}"><div><div class="t">${t}</div><div class="orn"></div></div><div class="a">${a}</div></div>`}).join('');
+
+(function manor(){ // simple Regency manor silhouette, windows lit
+  const g=$('#manor'); let h='';
+  const win=(x,y,w,hh,lit)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="2" fill="${lit?'#FFE3A8':'#1B2C5E'}" opacity="${lit?.9:1}"/>`;
+  h+=`<path d="M0 900 Q 300 860 520 880 T 1020 870 V1080 H0Z" fill="#07112C"/>`;
+  h+=`<rect x="260" y="560" width="560" height="330" fill="#0E1D47"/><path d="M240 560 L540 450 L840 560Z" fill="#12245A"/>`;
+  h+=`<rect x="120" y="640" width="160" height="250" fill="#0C1A40"/><rect x="800" y="640" width="160" height="250" fill="#0C1A40"/>`;
+  h+=`<rect x="320" y="410" width="34" height="90" fill="#0C1A40"/><rect x="720" y="410" width="34" height="90" fill="#0C1A40"/>`;
+  for(let c=0;c<4;c++) h+=`<rect x="${470+c*44}" y="590" width="14" height="300" fill="#1A2E66"/>`;
+  let s=3; const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let row=0;row<2;row++) for(let col=0;col<7;col++){ if(col===3) continue; h+=win(290+col*76,600+row*140,40,80,r()<.55);}
+  for(let row=0;row<2;row++) for(let col=0;col<2;col++){ h+=win(150+col*60,670+row*110,34,64,r()<.5); h+=win(830+col*60,670+row*110,34,64,r()<.5);}
+  h+=`<rect x="515" y="780" width="50" height="110" rx="25" fill="#FFE3A8" opacity=".8"/>`;
+  h+=`<ellipse cx="60" cy="860" rx="110" ry="140" fill="#081533"/><ellipse cx="990" cy="850" rx="120" ry="160" fill="#081533"/>`;
+  g.innerHTML=h;
 })();
+
+$$('.pulse').forEach(el=>{
+  const pens=['Ashford Lane','Clara Bell','Rosemere House'];
+  const agg=pens.map(p=>{const r=PULSE.filter(x=>x[0]===p);return{p,n:r.length,f30:r.reduce((a,x)=>a+x[3],0),obs:r.reduce((a,x)=>a+x[4],0),
+    dmin:Math.min(...r.map(x=>days(x[2]))),dmax:Math.max(...r.map(x=>days(x[2])))}});
+  let mode=el.dataset.mode;
+  const v=a=>mode==='f30'?a.f30/a.n:a.obs;
+  const dom=[...agg].sort((a,b)=>v(b)-v(a)); // build order follows the slide's starting ranking
+  $('.bars',el).innerHTML=dom.map(a=>`<div class="row b" data-p="${a.p}"><div class="nm">${a.p}</div><div class="track"><div class="fill"></div></div><div class="val"></div></div>`).join('');
+  const draw=()=>{const mx=Math.max(...agg.map(v))*1.08, order=[...agg].sort((a,b)=>v(b)-v(a));
+    agg.forEach(a=>{const row=$(`.row[data-p="${a.p}"]`,el);row.style.order=order.indexOf(a);
+      $('.fill',row).style.width=(v(a)/mx*100)+'%';
+      $('.val',row).innerHTML=usd(v(a))+`<span class="calc">${mode==='f30'?`${usd(a.f30)} ÷ ${a.n}`:`${a.n} releases · on sale ${a.dmin}–${a.dmax} days`}</span>`;});
+    const note=$('.mode-note',el); if(note) note.textContent=mode==='f30'?'Same window for every book: its first 30 days. Same unit: one release.':'Different release counts and different time on sale. This answers a different question.';
+    $$('.seg button',el).forEach(b=>b.classList.toggle('on',b.dataset.m===mode));};
+  $$('.seg button',el).forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw()});
+  const tbl=$('table',el);
+  if(tbl){let t='<tr><th>Pen name</th><th>Title</th><th>Released</th><th class="r">Days on sale</th><th class="r">First 30 days</th><th class="r">Observed to date</th></tr>';
+    pens.forEach(p=>{PULSE.filter(x=>x[0]===p).forEach(x=>t+=`<tr><td>${x[0]}</td><td><i>${x[1]}</i></td><td>${x[2]}</td><td class="r">${days(x[2])}</td><td class="r">${usd(x[3])}</td><td class="r">${usd(x[4])}</td></tr>`);
+      const a=agg.find(a=>a.p===p);t+=`<tr class="sum"><td>${p}</td><td>${a.n} releases</td><td></td><td></td><td class="r">${usd(a.f30)} ÷ ${a.n} = ${usd(a.f30/a.n)}</td><td class="r">${usd(a.obs)}</td></tr>`;});
+    tbl.innerHTML=t;
+    $('.srcbtn',el).onclick=()=>$('.sheet',el).classList.add('open');
+    $('.srcclose',el).onclick=()=>$('.sheet',el).classList.remove('open');}
+  draw();
+});
 
 // ---------- engine ----------
 const slides=$$('#stage .slide');
-slides.forEach(sl=>{
-  if(sl.dataset.ch) sl.insertAdjacentHTML('afterbegin',`<div class="kicker">${sl.dataset.ch}</div>`);
-  sl.insertAdjacentHTML('beforeend',`<div class="num">${String(sl.dataset.n).padStart(2,'0')}</div>`);
-  $$('.b',sl).forEach((e,k)=>e.dataset.step=e.dataset.b||k+1);
-});
+slides.forEach(sl=>{const n=+sl.dataset.n;
+  if(!sl.classList.contains('cover')&&!sl.classList.contains('chap')){const c=CHAPTERS.filter(c=>c[0]<=n).length;
+    sl.insertAdjacentHTML('afterbegin',`<div class="kicker">${c} · ${CHAPTERS[c-1][1]}</div>`);}
+  sl.insertAdjacentHTML('beforeend',`<div class="num">${String(n).padStart(2,'0')}</div>`);
+  $$('.b',sl).forEach((e,k)=>e.dataset.step=e.dataset.b||k+1);});
 const steps=sl=>Math.max(0,...$$('.b',sl).map(e=>+e.dataset.step));
-let i=0,s=0;
+let i=0,s=0,pwin=null,t0=null;
 function readHash(){const m=location.hash.match(/^#(\d+)(?:\.(\d+))?/);if(m){i=Math.min(slides.length-1,Math.max(0,m[1]-1));s=Math.min(steps(slides[i]),+(m[2]||0));}}
 function applyBuilds(sl,st){$$('.b',sl).forEach(e=>e.classList.toggle('on',+e.dataset.step<=st));}
 function render(){
@@ -397,50 +1079,43 @@ function render(){
   applyBuilds(slides[i],s);
   history.replaceState(null,'',`${location.search}#${i+1}.${s}`);
   if(pwin&&!pwin.closed) pwin.postMessage({i,s},'*');
-  if(MODE==='presenter') drawPresenter();
-}
+  if(MODE==='presenter') drawPresenter();}
 function go(d){
-  if(d>0){ if(s<steps(slides[i])) s++; else if(i<slides.length-1){i++;s=0;} }
-  else   { if(s>0) s--; else if(i>0){i--;s=steps(slides[i]);} }
-  render();
-}
+  if(d>0){if(s<steps(slides[i])) s++; else if(i<slides.length-1){i++;s=0;}}
+  else{if(s>0) s--; else if(i>0){i--;s=steps(slides[i]);}}
+  render();}
 function key(e){
+  if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter')) return; // let on-slide buttons work
   if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(e.key)){e.preventDefault();return 'next'}
   if(['ArrowLeft','PageUp','ArrowUp','Backspace'].includes(e.key)){e.preventDefault();return 'prev'}
   if(e.key==='Home') return 'first'; if(e.key==='End') return 'last';
-  if(e.key==='p'||e.key==='P') return 'presenter';
-  if(e.key==='f'||e.key==='F') return 'full';
-  if(e.key==='b'||e.key==='B'||e.key==='.') return 'black';
-}
+  if(/^[pP]$/.test(e.key)) return 'presenter'; if(/^[fF]$/.test(e.key)) return 'full';
+  if(/^[bB.]$/.test(e.key)) return 'black';}
 function cmd(c){
   if(c==='next') go(1); else if(c==='prev') go(-1);
   else if(c==='first'){i=0;s=0;render()} else if(c==='last'){i=slides.length-1;s=0;render()}
   else if(c==='full') document.documentElement.requestFullscreen?.();
-  else if(c==='black'){const st=$('#stage');st.style.visibility=st.style.visibility==='hidden'?'':'hidden'}
-}
-let pwin=null;
+  else if(c==='black'){const st=$('#stage');st.style.visibility=st.style.visibility==='hidden'?'':'hidden'}}
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`translate(-50%,-50%) scale(${k})`;
   $$('.mini').forEach(m=>$('.in',m).style.transform=`scale(${m.clientWidth/1920})`);}
 
-// presenter view (opened with P; talks to the audience window via postMessage, works from file://)
+// presenter: opened with P, talks to the audience window via postMessage (works from file://)
 const planEnd=[];slides.reduce((a,sl,k)=>planEnd[k]=a+(+sl.dataset.t||60),0);
 const mmss=t=>{t=Math.round(t);const sg=t<0?'−':'';t=Math.abs(t);return `${sg}${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
-let t0=null;
 function drawPresenter(){
   const show=(box,k,st)=>{const inn=$('.in',box);inn.innerHTML='';if(k>=slides.length)return;
-    const c=slides[k].cloneNode(true);c.classList.add('active');applyBuilds(c,st);inn.appendChild(c);};
+    const c=slides[k].cloneNode(true);c.classList.add('active');c.classList.remove('fade');applyBuilds(c,st);inn.appendChild(c);};
   show($('#pcur'),i,s);
-  const more=s<steps(slides[i]); show($('#pnext'),more?i:i+1,more?s+1:0);
+  const more=s<steps(slides[i]);show($('#pnext'),more?i:i+1,more?s+1:0);
   $('#pnotes').innerHTML=($('.notes',slides[i])||{}).innerHTML||'';
-  $('#pslide').textContent=`${slides[i].dataset.n} / 42`;
+  $('#pslide').textContent=`${slides[i].dataset.n} / ${slides.length}`;
   $('#pplan').textContent=mmss(planEnd[i]);
   const n=steps(slides[i]);$('#pbuild').textContent=n?`Build ${s} of ${n}`:'';
   if(t0===null&&(i>0||s>0)) t0=Date.now();
-  fit();
-}
+  fit();}
 function tick(){const el=t0?(Date.now()-t0)/1000:0;$('#pel').textContent=mmss(el);
-  const d=$('#pdelta'),diff=planEnd[i]-el; d.textContent=t0?(diff>=0?'+':'')+mmss(diff):'–';d.className='big '+(diff>=0?'ahead':'behind');
-  $('#pclock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
+  const d=$('#pdelta'),diff=planEnd[i]-el;d.textContent=t0?(diff>=0?'+':'')+mmss(diff):'–';d.className='big '+(diff>=0?'ahead':'behind');
+  $('#pclock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
 
 if(MODE==='print'){document.documentElement.classList.add('print');slides.forEach(sl=>applyBuilds(sl,99));}
 else{
@@ -451,10 +1126,10 @@ else{
     addEventListener('keydown',e=>{const c=key(e);if(!c)return;
       if(window.opener&&!window.opener.closed) window.opener.postMessage({cmd:c},'*'); else cmd(c);});
     setInterval(tick,500);
-  } else {
-    addEventListener('message',e=>{if(e.data&&e.data.cmd){cmd(e.data.cmd)} if(e.data==='hello') render();});
+  }else{
+    addEventListener('message',e=>{if(e.data&&e.data.cmd) cmd(e.data.cmd);});
     addEventListener('keydown',e=>{const c=key(e);if(!c)return;
-      if(c==='presenter'){pwin=window.open(location.pathname+'?presenter#'+(i+1)+'.'+s,'cf-presenter','width=1400,height=850');setTimeout(render,600);return;}
+      if(c==='presenter'){pwin=window.open(location.pathname+'?presenter#'+(i+1)+'.'+s,'cf-presenter','width=1400,height=850');setTimeout(render,700);return;}
       cmd(c);});
   }
   addEventListener('resize',fit);addEventListener('hashchange',()=>{readHash();render()});
