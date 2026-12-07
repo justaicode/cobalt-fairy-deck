@@ -240,6 +240,22 @@ svg text{font-family:var(--sans)}
 #pnotes p{margin-bottom:14px} #pnotes .next{color:var(--pale)} #pnotes .cue{color:var(--warm)}
 #pbuild{font-size:16px;color:var(--mute)}
 
+/* ---------- edit mode (press E) ---------- */
+.editing .b{opacity:1!important;transform:none!important}
+.editing #stage [contenteditable]{outline:1px dashed rgba(91,130,255,.45);outline-offset:4px;cursor:text}
+.editing #stage .sel{outline:3px solid #FFB98A!important;outline-offset:6px}
+#edpanel{display:none;position:fixed;right:0;top:0;bottom:0;width:340px;background:#0B1330;color:#E6ECFF;font:14px/1.4 var(--sans);padding:16px 18px 24px;overflow:auto;z-index:50;border-left:1px solid var(--line)}
+.editing #edpanel{display:block}
+#edpanel h4{font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--pale);margin:18px 0 8px}
+#edpanel label{display:flex;justify-content:space-between;margin:10px 0 2px;color:var(--soft)}
+#edpanel label span{font-variant-numeric:tabular-nums;color:#fff}
+#edpanel input[type=range]{width:100%;accent-color:var(--cobalt)}
+#edpanel button{font:600 14px var(--sans);border:0;border-radius:8px;padding:9px 12px;margin:6px 6px 0 0;cursor:pointer;background:#1D2B5C;color:#fff}
+#edpanel button.primary{background:var(--cobalt)}
+#edpanel .hint{color:var(--mute)}
+#edsel{color:#fff;background:#141F45;border-radius:8px;padding:8px 10px}
+#edmsg{margin-top:12px;min-height:1.4em;font-weight:600}
+
 /* ---------- print / pdf ---------- */
 @page{size:1920px 1080px;margin:0}
 .print,.print body{overflow:visible;height:auto;background:#fff}
@@ -977,6 +993,16 @@ svg text{font-family:var(--sans)}
 </div>
 
 <script>
+// ---------- pristine copy of this file, so edit mode (press E) can save it back cleanly ----------
+const SRC=new DOMParser().parseFromString('<!doctype html>\n'+document.documentElement.outerHTML,'text/html');
+[...SRC.documentElement.attributes].forEach(a=>a.name!=='lang'&&SRC.documentElement.removeAttribute(a.name));
+[...SRC.body.attributes].forEach(a=>SRC.body.removeAttribute(a.name));
+SRC.head.querySelectorAll(':scope>:not(meta):not(title):not(style)').forEach(n=>n.remove());  // drop anything browser extensions injected
+SRC.body.querySelectorAll(':scope>:not(#stage):not(#presenter):not(script), script[src]').forEach(n=>n.remove());
+const LIVE2SRC=new WeakMap(),ORIGSTYLE=new WeakMap();
+{const a=document.querySelectorAll('#stage *'),b=SRC.querySelectorAll('#stage *');
+ if(a.length===b.length) a.forEach((e,k)=>{LIVE2SRC.set(e,b[k]);ORIGSTYLE.set(e,b[k].getAttribute('style'))});}
+
 // ---------- data ----------
 const FIN=[{y:'2023',rev:1.61,np:1.03},{y:'2024',rev:2.34,np:1.56},{y:'2025',rev:2.79,np:1.70},{y:'2026E',rev:3.13,np:2.11,est:true}];
 const ASOF='2026-12-04';
@@ -1099,6 +1125,10 @@ function go(d){
   else{if(s>0) s--; else if(i>0){i--;s=steps(slides[i]);}}
   render();}
 function key(e){
+  if((e.metaKey||e.ctrlKey)&&/^s$/i.test(e.key)&&EDIT.on){e.preventDefault();return 'save'}
+  if(e.key==='Escape'&&EDIT.on){if(e.target.isContentEditable){e.target.blur();select(null);return}return 'edit'}
+  if(e.target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; // typing, not navigating
+  if(/^[eE]$/.test(e.key)) return 'edit';
   if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter')) return; // let on-slide buttons work
   if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(e.key)){e.preventDefault();return 'next'}
   if(['ArrowLeft','PageUp','ArrowUp','Backspace'].includes(e.key)){e.preventDefault();return 'prev'}
@@ -1108,9 +1138,11 @@ function key(e){
 function cmd(c){
   if(c==='next') go(1); else if(c==='prev') go(-1);
   else if(c==='first'){i=0;s=0;render()} else if(c==='last'){i=slides.length-1;s=0;render()}
+  else if(c==='edit') toggleEdit(); else if(c==='save') save();
   else if(c==='full') document.documentElement.requestFullscreen?.();
   else if(c==='black'){const st=$('#stage');st.style.visibility=st.style.visibility==='hidden'?'':'hidden'}}
-function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`translate(-50%,-50%) scale(${k})`;
+function fit(){const ed=document.documentElement.classList.contains('editing'),W=innerWidth-(ed?340:0),k=Math.min(W/1920,innerHeight/1080);
+  $('#stage').style.left=ed?W/2+'px':'';$('#stage').style.transform=`translate(-50%,-50%) scale(${k})`;
   $$('.mini').forEach(m=>$('.in',m).style.transform=`scale(${m.clientWidth/1920})`);}
 
 // presenter: opened with P, talks to the audience window via postMessage (works from file://)
@@ -1130,6 +1162,79 @@ function drawPresenter(){
 function tick(){const el=t0?(Date.now()-t0)/1000:0;$('#pel').textContent=mmss(el);
   const d=$('#pdelta'),diff=planEnd[i]-el;d.textContent=t0?(diff>=0?'+':'')+mmss(diff):'–';d.className='big '+(diff>=0?'ahead':'behind');
   $('#pclock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
+
+// ---------- edit mode: E toggles. Click text to retype it; sliders change size and spacing; Save (⌘S) writes this file ----------
+const EDIT={on:false,sel:null,dirty:false,fh:null};
+const VARS=[['--title-size','Slide titles',30,160],['--subtitle-size','Lines under titles',16,70],['--statement-size','Big questions',50,180],
+  ['--chapter-title-size','Chapter titles',50,180],['--big-number-size','Big numbers',60,220],['--big-number-gap','Space between big numbers',0,400],
+  ['--step-title-size','Step titles',20,100],['--step-text-size','Step text',14,60],['--card-title-size','Card titles',20,110],
+  ['--card-text-size','Card text',14,60],['--bullet-size','Bullet points',16,70]];
+const PROPS=[['size','Text size',8,320],['above','Space above',-300,500],['below','Space below',-300,500],['x','Move left / right',-800,800],['y','Move up / down',-500,500]];
+const px=v=>Math.round(parseFloat(v)||0);
+const editable=el=>LIVE2SRC.has(el)&&!el.closest('.pulse,.notes,svg,#shelf,.dust')&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+function strip(html){const t=document.createElement('template');t.innerHTML=html;
+  t.content.querySelectorAll('*').forEach(n=>{n.removeAttribute('contenteditable');n.removeAttribute('spellcheck');n.removeAttribute('data-step');
+    n.classList.remove('sel');if(n.classList.contains('b'))n.classList.remove('on');if(n.getAttribute('class')==='')n.removeAttribute('class')});
+  return t.innerHTML}
+function msg(t,ok){const m=$('#edmsg');if(m){m.textContent=t;m.style.color=ok?'#7DDB9B':'#FFB98A'}}
+function changed(){EDIT.dirty=true;msg('Unsaved changes')}
+function syncText(el){const s=LIVE2SRC.get(el);if(s){s.innerHTML=strip(el.innerHTML);changed()}}
+function syncStyle(el){const s=LIVE2SRC.get(el),st=el.getAttribute('style');if(!s)return;st?s.setAttribute('style',st):s.removeAttribute('style');changed()}
+function getProp(el,p){const cs=getComputedStyle(el),tr=(el.style.translate||'0px 0px').split(' ');
+  return p==='size'?px(cs.fontSize):p==='above'?px(cs.marginTop):p==='below'?px(cs.marginBottom):p==='x'?px(tr[0]):px(tr[1])}
+function setProp(el,p,v){
+  if(p==='size') el.style.setProperty('font-size',v+'px','important');
+  else if(p==='above') el.style.setProperty('margin-top',v+'px','important');
+  else if(p==='below') el.style.setProperty('margin-bottom',v+'px','important');
+  else{const x=p==='x'?v:getProp(el,'x'),y=p==='y'?v:getProp(el,'y');el.style.translate=`${x}px ${y}px`}
+  syncStyle(el)}
+function setVar(name,v){document.documentElement.style.setProperty(name,v+'px');
+  const st=SRC.querySelector('style');st.textContent=st.textContent.replace(new RegExp('('+name+':)[^;]+;'),`$1${v}px;`);changed()}
+const slider=(k,l,a,b,v)=>`<label>${l}<span>${v}</span></label><input type="range" data-k="${k}" min="${a}" max="${Math.max(b,v)}" value="${v}">`;
+function panel(){
+  const P=$('#edpanel'),el=EDIT.sel,root=getComputedStyle(document.documentElement);
+  let h='<h4>Edit mode</h4><div class="hint">Click any text to select it, then type to change it. Use the arrow keys to change slides when you are not typing. Esc to leave.</div>';
+  if(el) h+='<h4>Selected</h4><div id="edsel"></div>'+PROPS.map(([p,l,a,b])=>slider('p:'+p,l,a,b,getProp(el,p))).join('')+
+    '<div><button id="edparent">Select the box around it</button><button id="edreset">Reset this item</button><button id="eddone">Done</button></div>';
+  else h+='<h4>Whole deck</h4><div class="hint">Changes apply to every slide.</div>'+VARS.map(([v,l,a,b])=>slider('v:'+v,l,a,b,px(root.getPropertyValue(v)))).join('');
+  h+='<h4>File</h4><button class="primary" id="edsave">Save (⌘S)</button><button id="edexit">Exit edit mode</button><div id="edmsg"></div>';
+  P.innerHTML=h;
+  if(el) $('#edsel').textContent=el.textContent.trim().slice(0,70)||el.className||el.tagName;
+  $$('input[type=range]',P).forEach(r=>r.oninput=()=>{const[t,k]=r.dataset.k.split(':');r.previousElementSibling.lastChild.textContent=r.value;
+    t==='p'?setProp(EDIT.sel,k,+r.value):setVar(k,+r.value)});
+  const on=(id,f)=>{const b=$('#'+id);if(b)b.onclick=f};
+  on('edparent',()=>{let p=el.parentElement;while(p&&!LIVE2SRC.has(p))p=p.parentElement;if(p&&!p.classList.contains('slide'))select(p)});
+  on('edreset',()=>{const o=ORIGSTYLE.get(el);o?el.setAttribute('style',o):el.removeAttribute('style');syncStyle(el);panel()});
+  on('eddone',()=>select(null)); on('edsave',save); on('edexit',toggleEdit);
+  if(EDIT.dirty) msg('Unsaved changes')}
+function select(el){if(EDIT.sel)EDIT.sel.classList.remove('sel');EDIT.sel=el;if(el)el.classList.add('sel');panel()}
+function toggleEdit(){
+  if(MODE!=='show') return;
+  if(!LIVE2SRC.has($('#stage .slide'))){alert('Edit mode is unavailable in this browser.');return}
+  EDIT.on=!EDIT.on;document.documentElement.classList.toggle('editing',EDIT.on);
+  $$('#stage *').forEach(el=>{if(!editable(el))return;
+    if(EDIT.on){el.contentEditable='true';el.spellcheck=false}else{el.removeAttribute('contenteditable');el.removeAttribute('spellcheck')}});
+  if(EDIT.on) panel(); else {if(EDIT.sel)EDIT.sel.classList.remove('sel');EDIT.sel=null;document.activeElement?.blur?.()}
+  fit()}
+async function save(){
+  const html='<!doctype html>\n'+SRC.documentElement.outerHTML+'\n';
+  try{
+    if(window.showSaveFilePicker){
+      if(!EDIT.fh) EDIT.fh=await showSaveFilePicker({suggestedName:'index.html',types:[{description:'Web page',accept:{'text/html':['.html']}}]});
+      const w=await EDIT.fh.createWritable();await w.write(html);await w.close();
+    }else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';a.click()}
+    EDIT.dirty=false;msg('Saved ✓',true);
+  }catch(e){if(e.name!=='AbortError')msg('Could not save: '+e.message)}}
+if(MODE==='show'){
+  document.body.insertAdjacentHTML('beforeend','<div id="edpanel"></div>');
+  const st=$('#stage');
+  st.addEventListener('click',e=>{if(!EDIT.on||e.target.closest('button'))return;
+    let el=e.target;while(el&&el!==st&&!LIVE2SRC.has(el))el=el.parentElement;
+    select(el&&el!==st&&!el.classList.contains('slide')?el:null)});
+  st.addEventListener('input',e=>{const h=e.target.closest&&e.target.closest('[contenteditable]');if(h)syncText(h)});
+  st.addEventListener('paste',e=>{if(!EDIT.on)return;e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
+  addEventListener('beforeunload',e=>{if(EDIT.dirty){e.preventDefault();e.returnValue=''}});
+}
 
 if(MODE==='print'){document.documentElement.classList.add('print');slides.forEach(sl=>applyBuilds(sl,99));}
 else{
