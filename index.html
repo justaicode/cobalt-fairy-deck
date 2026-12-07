@@ -11,6 +11,19 @@
   URL:  #12.2 = slide 12, build 2 · ?print = all slides, all builds (for PDF)
 -->
 <style>
+/* ============ EASY SETTINGS: change a number, save, reload the page ============ */
+:root{
+  --title-size:84px;        /* slide titles */
+  --subtitle-size:36px;     /* line under titles */
+  --statement-size:116px;   /* big full-screen questions */
+  --chapter-title-size:108px;
+  --big-number-size:128px;  /* $3.13M, +14.2% etc. (slides 3 and 6) */
+  --big-number-gap:140px;   /* space between the big numbers */
+  --step-title-size:58px;   --step-text-size:34px;
+  --card-title-size:66px;   --card-text-size:36px;
+  --bullet-size:40px;
+}
+/* ============================================================================== */
 :root{
   --navy:#070F24; --navy2:#0D1B42; --cobalt:#2F5BEA; --cobalt-l:#5B82FF; --pale:#A9C4FF;
   --ink:#F3F6FF; --soft:#C9D6F5; --mute:#8E9CC4; --line:rgba(169,196,255,.18);
@@ -40,8 +53,8 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:var(--sans);co
 .notes{display:none}
 
 h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.08}
-h2{font-size:84px;max-width:1550px}
-.sub{font-size:36px;color:var(--pale);margin-top:26px;max-width:1450px;line-height:1.3}
+h2{font-size:var(--title-size);max-width:1550px}
+.sub{font-size:var(--subtitle-size);color:var(--pale);margin-top:26px;max-width:1450px;line-height:1.3}
 .light .sub{color:var(--l-mute)}
 i,em{font-style:italic}
 
@@ -70,7 +83,7 @@ i,em{font-style:italic}
 
 /* ---------- statement ---------- */
 .statement{display:flex;flex-direction:column;justify-content:center;padding-left:180px}
-.statement h2{font-size:116px;max-width:1500px;line-height:1.05}
+.statement h2{font-size:var(--statement-size);max-width:1500px;line-height:1.05}
 .statement .sub{font-size:42px;margin-top:40px}
 .statement.glow{background:radial-gradient(1000px 700px at 80% 60%,rgba(47,91,234,.35),transparent 65%),var(--navy)}
 
@@ -78,7 +91,7 @@ i,em{font-style:italic}
 .chap{display:flex;flex-direction:column;justify-content:center;padding-left:160px}
 .chap .big{position:absolute;right:90px;bottom:-70px;font-family:var(--serif);font-size:560px;line-height:1;color:rgba(169,196,255,.06)}
 .chap .label{font-size:30px;letter-spacing:.22em;text-transform:uppercase;color:var(--pale);font-weight:600}
-.chap h2{margin-top:26px;font-size:108px}
+.chap h2{margin-top:26px;font-size:var(--chapter-title-size)}
 .chap .sub{font-size:44px}
 
 /* ---------- reusable blocks ---------- */
@@ -93,21 +106,21 @@ i,em{font-style:italic}
 .steps.s3{grid-template-columns:repeat(3,1fr)} .steps.s4{grid-template-columns:repeat(4,1fr)} .steps.s5{grid-template-columns:repeat(5,1fr);gap:30px} .s5 .step h3{font-size:46px} .s5 .step p{font-size:30px}
 .step{border-top:6px solid var(--cobalt);padding-top:30px}
 .step .n{font-size:22px;letter-spacing:.14em;color:var(--mute);font-variant-numeric:tabular-nums}
-.step h3{font-size:58px;margin:14px 0 16px}
-.step p{font-size:34px;color:var(--soft);line-height:1.35}
+.step h3{font-size:var(--step-title-size);margin:14px 0 16px}
+.step p{font-size:var(--step-text-size);color:var(--soft);line-height:1.35}
 .light .step p{color:var(--l-mute)}
 
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:80px}
 .cards.c3{grid-template-columns:repeat(3,1fr)} .c3 .card h3{font-size:56px}
 .card{border:1px solid var(--line);border-radius:28px;padding:56px 60px;min-height:380px;background:rgba(255,255,255,.035)}
 .card .tag{font-size:21px;letter-spacing:.16em;text-transform:uppercase;color:var(--pale);font-weight:600}
-.card h3{font-size:66px;margin:22px 0 22px}
-.card p{font-size:36px;color:var(--soft);line-height:1.4}
+.card h3{font-size:var(--card-title-size);margin:22px 0 22px}
+.card p{font-size:var(--card-text-size);color:var(--soft);line-height:1.4}
 .card.hl{border-color:rgba(91,130,255,.6);background:rgba(47,91,234,.14)}
 .light .card{background:#fff;border-color:var(--l-line)} .light .card p{color:var(--l-mute)} .light .card .tag{color:var(--cobalt)}
 
 .list{list-style:none;margin-top:70px;display:flex;flex-direction:column;gap:30px}
-.list li{font-size:40px;line-height:1.3;display:flex;gap:28px;align-items:baseline}
+.list li{font-size:var(--bullet-size);line-height:1.3;display:flex;gap:28px;align-items:baseline}
 .list li::before{content:"";flex:0 0 36px;height:3px;background:var(--cobalt-l);transform:translateY(-12px)}
 
 .cols{display:grid;grid-template-columns:620px 1fr;gap:100px;height:100%;align-items:center}
@@ -148,8 +161,8 @@ i,em{font-style:italic}
 .stat .v small{font-size:.5em;margin-left:6px}
 .stat .k{font-size:26px;color:var(--soft);margin-top:14px;max-width:300px;line-height:1.3}
 .panel.warn{border-color:rgba(255,176,120,.35)} .panel.warn .ph{color:var(--warm)}
-.bigstats{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;margin-top:130px}
-.bigstat .v{font-family:var(--serif);font-size:150px;line-height:1;white-space:nowrap}
+.bigstats{display:flex;gap:var(--big-number-gap);margin-top:130px}
+.bigstat .v{font-family:var(--serif);font-size:var(--big-number-size);line-height:1;white-space:nowrap}
 .bigstat .k{font-size:34px;color:var(--soft);margin-top:20px}
 .bigstat .v.up{color:#fff}
 
