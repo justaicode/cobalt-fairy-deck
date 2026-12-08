@@ -219,6 +219,7 @@ svg text{font-family:var(--sans)}
 .sheet th{text-align:left;color:var(--l-mute);font-weight:600;padding:7px 10px;border-bottom:2px solid var(--l-line)}
 .sheet td{padding:6px 10px;border-bottom:1px solid var(--l-line)}
 .sheet .r{text-align:right}
+.sheet .cols{display:flex;gap:28px;align-items:flex-start;margin-top:20px}.sheet .cols table{flex:1}.sheet .cols table{font-size:17px}.sheet .cols td,.sheet .cols th{padding:3px 8px}
 .sheet tr.sum td{font-weight:700;border-bottom:2px solid var(--l-line);background:#F4F6FB}
 .chips{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px}
 .chip{border-radius:999px;padding:12px 24px;font-size:26px;font-weight:600;border:1.5px solid var(--line);color:var(--soft)}
@@ -367,7 +368,7 @@ svg text{font-family:var(--sans)}
   <aside class="notes">
     <p>Φέτος θα κυκλοφορήσουμε 348 νέους τίτλους. Περίπου 3,1 εκατομμύρια σε έσοδα. Περίπου 2,1 εκατομμύρια καθαρό κέρδος.</p>
     <p>Και να τι βρίσκω εντυπωσιακό: τα κάναμε σχεδόν όλα χωρίς AI.</p>
-    <p>Κάποιοι τη χρησιμοποιούμε πού και πού: για μια ερώτηση, για να φτιάξουμε ένα email, για να προετοιμαστούμε για μια συνέντευξη. Ως εταιρεία όμως, μόλις έχουμε ξεκινήσει.</p>
+    <p>Κάποιοι το χρησιμοποιούμε πού και πού: για μια ερώτηση, για να φτιάξουμε ένα email, για να προετοιμαστούμε για μια συνέντευξη. Ως εταιρεία όμως, μόλις έχουμε ξεκινήσει.</p>
     <p>Κάθε αριθμός σε αυτή τη διαφάνεια χτίστηκε από αυτή την ομάδα, κυρίως με τα χέρια. Και αυτό το βρίσκω πολύ συναρπαστικό. Γιατί δεν ξεκινάμε από θέση αδυναμίας. Ξεκινάμε από θέση δύναμης.</p>
     <p>Φανταστείτε λοιπόν τι μπορεί να κάνει η ίδια ομάδα με τα σωστά εργαλεία, σωστά χρησιμοποιημένα.</p>
     <p class="next">Για να δούμε τι θα μπορούσαμε να προσθέσουμε, ας δούμε πώς έχουν αλλάξει τα ίδια τα εργαλεία.</p>
@@ -526,20 +527,26 @@ svg text{font-family:var(--sans)}
 </section>
 
 <section class="slide" data-n="12" data-t="75">
-  <h2>How do we tell what a tool can handle?</h2>
-  <p class="sub">Test it on our own work, not on the demo.</p>
-  <div class="cards c3">
-    <div class="card"><div class="tag">01</div><h3>Same brief</h3><p>Give it exactly what you'd give a colleague.</p></div>
-    <div class="card"><div class="tag">02</div><h3>Known answer</h3><p>Use cases where we already know the right result.</p></div>
-    <div class="card"><div class="tag">03</div><h3>Full time</h3><p>Count elapsed time and the time a person spends reviewing.</p></div>
+  <h2>How fast is AI improving?</h2>
+  <p class="sub">How long a task an AI agent can finish on its own, measured by the length of time it takes a skilled person.</p>
+  <div class="bigstats">
+    <div class="bigstat b"><div class="v">4 min</div><div class="k">GPT-4, March 2023</div></div>
+    <div class="bigstat b"><div class="v up">17 hrs</div><div class="k">Best measured, April 2026</div></div>
+    <div class="bigstat b"><div class="v up">×2</div><div class="k">About every 4 months</div></div>
   </div>
+  <div class="src">Source: METR, Task-Completion Time Horizons of Frontier AI Models (metr.org/time-horizons, data v1.1, last updated 8 Sep 2026). Software and research tasks; 50% success rate. Best measured: Claude Mythos Preview, 17 hrs (95% CI 8.5–55 hrs). Doubling time since 2023: 129 days (104–158).</div>
   <aside class="notes">
-    <p>Κάθε εβδομάδα βγαίνει ένας νέος τίτλος: αυτό το μοντέλο νίκησε εκείνο το benchmark. Ειλικρινά, αυτό μας λέει πολύ λίγα.</p>
-    <p>Ο μόνος αριθμός που μετράει είναι πόσο καλά χειρίζεται ένα εργαλείο τη δική μας δουλειά. Το δοκιμάζουμε λοιπόν όπως θα δοκιμάζαμε έναν νέο συνεργάτη.</p>
-    <p>Ένα: ίδιο brief. Του δίνουμε ακριβώς ό,τι θα δίναμε σε έναν συνάδελφο. Χωρίς ειδικά κόλπα.</p>
-    <p>Δύο: γνωστή απάντηση. Ξεκινάμε με περιπτώσεις όπου ξέρουμε ήδη το σωστό αποτέλεσμα, για να δούμε αν το βρήκε.</p>
-    <p>Τρία: όλος ο χρόνος. Μετράμε τα πάντα. Όχι μόνο τα δευτερόλεπτα που κάνει να απαντήσει, αλλά και τα λεπτά που ξοδεύει ένας άνθρωπος για να το ελέγξει. Ένα εργαλείο που γλιτώνει μία ώρα και κοστίζει δύο ώρες ελέγχου δεν γλιτώνει τίποτα.</p>
-    <p class="next">Αν το κάνουμε αυτό, αρχίζουμε να κλείνουμε το χάσμα.</p>
+    <p>Κάθε εβδομάδα βγαίνει ένας νέος τίτλος: αυτό το μοντέλο νίκησε εκείνο το benchmark. Υπάρχει όμως μία μέτρηση που μου αρέσει, γιατί είναι ανεξάρτητη και εύκολη να την καταλάβεις.</p>
+    <p>Ένας ανεξάρτητος οργανισμός, το METR, μετράει πόσο μεγάλη δουλειά μπορεί να ολοκληρώσει ένας AI agent μόνος του. Και τη μετράει σε χρόνο ανθρώπου: πόση ώρα θα έπαιρνε σε έναν έμπειρο επαγγελματία.</p>
+    <p class="cue">CLICK</p>
+    <p>Το 2023, το GPT-4 τα κατάφερνε σε εργασίες των τεσσάρων λεπτών.</p>
+    <p class="cue">CLICK</p>
+    <p>Τον Απρίλιο του 2026, το καλύτερο μοντέλο που έχουν μετρήσει έφτασε τις δεκαεπτά ώρες. Δύο εργάσιμες μέρες δουλειάς.</p>
+    <p class="cue">CLICK</p>
+    <p>Και αυτό το νούμερο διπλασιάζεται περίπου κάθε τέσσερις μήνες.</p>
+    <p>Δύο ειλικρινείς επιφυλάξεις. Είναι κυρίως εργασίες software και έρευνας, όχι επιμέλεια βιβλίων. Και «τα καταφέρνει» σημαίνει στις μισές προσπάθειες, όχι κάθε φορά.</p>
+    <p>Γι' αυτό, για εμάς ο αριθμός που μετράει είναι πόσο καλά δουλεύει ένα εργαλείο στη δική μας δουλειά: ίδιο brief, γνωστή απάντηση, και μετράμε όλο τον χρόνο, μαζί με τον έλεγχο.</p>
+    <p class="next">Και εκεί είναι το χάσμα που πρέπει να κλείσουμε.</p>
   </aside>
 </section>
 
@@ -793,7 +800,7 @@ svg text{font-family:var(--sans)}
     <p>Σε εργασίες στις οποίες το AI ήταν καλό, οι σύμβουλοι με AI ολοκλήρωσαν 12% περισσότερη δουλειά, 25% πιο γρήγορα, και η ποιότητα βαθμολογήθηκε πάνω από 40% υψηλότερα.</p>
     <p class="cue">CLICK</p>
     <p>Σε μια εργασία όμως σχεδιασμένη να βρίσκεται λίγο έξω από ό,τι μπορούσε το AI, όσοι το χρησιμοποίησαν είχαν 19 μονάδες λιγότερες πιθανότητες να βρουν τη σωστή απάντηση. Εμπιστεύτηκαν μια σίγουρη, λάθος απάντηση.</p>
-    <p>Άρα το δίδαγμα δεν είναι «χρησιμοποιήστε την» ή «μην τη χρησιμοποιείτε». Είναι: να ξέρετε σε ποια πλευρά της γραμμής βρίσκεται η δουλειά σας.</p>
+    <p>Άρα το δίδαγμα δεν είναι «χρησιμοποιήστε το» ή «μην το χρησιμοποιείτε». Είναι: να ξέρετε σε ποια πλευρά της γραμμής βρίσκεται η δουλειά σας.</p>
     <p>Και αυτό ακριβώς θα μετρήσουν τα pilots μας.</p>
     <p class="next">Γι' αυτό αποφασίζουμε από πριν τι κάνει το εργαλείο και πού αναλαμβάνει ένας άνθρωπος.</p>
   </aside>
@@ -967,19 +974,19 @@ svg text{font-family:var(--sans)}
   <div class="big">06</div>
   <div class="label">Chapter 6 · Live Demonstration</div>
   <h2>Cobalt Pulse</h2>
-  <p class="sub" style="font-size:52px;color:#fff;font-family:var(--serif);margin-top:50px">Which of our three pen names is performing best?</p>
+  <p class="sub" style="font-size:52px;color:#fff;font-family:var(--serif);margin-top:50px">Which of these three pen names is performing best?</p>
   <div class="chips" style="margin-top:60px">
     <span class="chip ok">View rows</span><span class="chip ok">Calculate</span>
     <span class="chip no">Send</span><span class="chip no">Edit</span><span class="chip no">Publish</span>
   </div>
-  <div class="src">Cobalt Pulse rehearsal dataset: three fictional pen names, 13 fictional releases.</div>
+  <div class="src">Real data: Cobalt Fairy KDP Dashboard, sales to 7 December 2026. Emma Linfield, Hanna Hamilton, Sally Vixen.</div>
   <aside class="notes">
     <p class="cue">Fade κεφαλαίου. Παύση. Διαβάστε την ερώτηση ακριβώς όπως είναι γραμμένη και αφήστε την ανοιχτή. Μην υπονοήσετε τη σωστή σύγκριση.</p>
     <p>Κεφάλαιο έκτο: ζωντανή επίδειξη.</p>
     <p>Η ερώτηση: ποιο από τα τρία pen names μας αποδίδει καλύτερα;</p>
     <p>Πριν ξεκινήσουμε, τι μπορεί και τι δεν μπορεί να κάνει αυτή η εκδοχή του Pulse. Μπορεί να δει τα rows και να υπολογίσει. Δεν μπορεί να στείλει, να επεξεργαστεί ή να δημοσιεύσει τίποτα. Αυτά τα κουμπιά είναι απενεργοποιημένα επίτηδες.</p>
-    <p>Όλα εδώ είναι φανταστικά: τρία pen names, δεκατρία releases. Τρέχει μέσα σε αυτή την παρουσίαση, χωρίς internet.</p>
-    <p class="cue">Αν δείξετε και ζωντανό μοντέλο: πείτε το, χρησιμοποιήστε μόνο αυτά τα φανταστικά δεδομένα, χωρίς δικαιώματα εγγραφής. Prompt (στα αγγλικά): "Using only these rows, calculate average first-30-day revenue per release by pen name. Show the totals, denominators and calculation. Explain why the observed-to-date totals answer a different question. Treat the sample as read-only."</p>
+    <p>Και αυτή τη φορά τα δεδομένα είναι δικά μας, από το KDP Dashboard: Emma Linfield, Hanna Hamilton, Sally Vixen. Τρέχει μέσα σε αυτή την παρουσίαση, χωρίς internet.</p>
+    <p class="cue">Αν δείξετε και ζωντανό μοντέλο: πείτε το, μόνο read-only export του dashboard, χωρίς δικαιώματα εγγραφής. Prompt (στα αγγλικά): "Using only these rows, calculate average sales per release by pen name for books launched in 2025. Show the totals, denominators and calculation. Explain why all-time totals answer a different question. Treat the data as read-only."</p>
     <p class="next">Ας δούμε τι λένε τα σύνολα.</p>
   </aside>
 </section>
@@ -988,54 +995,54 @@ svg text{font-family:var(--sans)}
   <h2>Which pen name wins on total revenue?</h2>
   <div class="pulse" data-mode="obs">
     <div class="bars"></div>
-    <div class="claim b"><div class="ai"><b>AI SUMMARY</b>"Ashford Lane is our strongest launch performer."</div><div class="ask">What went into that claim?</div></div>
+    <div class="claim b"><div class="ai"><b>AI SUMMARY</b>"Emma Linfield is our strongest pen name."</div><div class="ask">What went into that claim?</div></div>
   </div>
-  <div class="src">Cobalt Pulse rehearsal dataset. All pen names, titles and figures are fictional. Revenue observed to 4 December 2026.</div>
+  <div class="src">Cobalt Fairy KDP Dashboard: total sales per pen name, all releases incl. boxsets, to 7 December 2026 (rounded).</div>
   <aside class="notes">
     <p>Πριν σας δείξω οτιδήποτε: σηκώστε χέρι. Ποιο pen name πιστεύετε ότι αποδίδει καλύτερα;</p>
     <p class="cue">Κάντε την ψηφοφορία. Κρατήστε το ελαφρύ.</p>
-    <p>Να τα συνολικά έσοδα μέχρι σήμερα.</p>
+    <p>Να οι συνολικές πωλήσεις, από το πρώτο βιβλίο μέχρι σήμερα.</p>
     <p class="cue">CLICK</p>
-    <p>Ashford Lane: 24.000 δολάρια.</p>
+    <p>Emma Linfield: 1,12 εκατομμύρια δολάρια.</p>
     <p class="cue">CLICK</p>
-    <p>Clara Bell: 20.400.</p>
+    <p>Hanna Hamilton: 1,10 εκατομμύρια.</p>
     <p class="cue">CLICK</p>
-    <p>Rosemere House: 18.900.</p>
+    <p>Sally Vixen: 900 χιλιάδες. Τελευταία.</p>
     <p class="cue">CLICK: περίληψη AI</p>
-    <p>Και να η περίληψη του AI: «Ashford Lane is our strongest launch performer.»</p>
+    <p>Και να η περίληψη του AI: «Emma Linfield is our strongest pen name.»</p>
     <p class="cue">Διαβάστε το δυνατά, μετά παύση.</p>
     <p>Ακούγεται σίγουρο. Ακούγεται λογικό. Τι μπήκε λοιπόν σε αυτόν τον ισχυρισμό;</p>
-    <p>Κοιτάξτε τη γκρι γραμμή κάτω από κάθε αριθμό. Το Ashford έχει έξι releases. Το Rosemere έχει τρία. Και τα βιβλία είναι σε πώληση για πολύ διαφορετικά χρονικά διαστήματα. Συγκρίνουμε έναν μεγάλο αγώνα με έναν μικρό.</p>
+    <p>Κοιτάξτε τη γκρι γραμμή κάτω από κάθε αριθμό. Η Emma έχει 120 releases. Η Hanna 129. Η Sally μόνο 63. Και τα βιβλία είναι σε πώληση από λίγες μέρες μέχρι χρόνια. Συγκρίνουμε έναν μεγάλο κατάλογο με έναν μικρό.</p>
     <p class="next">Τι γίνεται λοιπόν αν κρατήσουμε ίδιο το χρονικό παράθυρο και τη μονάδα;</p>
   </aside>
 </section>
 
 <section class="slide light" data-n="35" data-t="175">
-  <h2>The ranking changes at 30 days</h2>
-  <div class="pulse" data-mode="f30" data-toggle>
+  <h2>Same-age books: the ranking flips</h2>
+  <div class="pulse" data-mode="y25" data-toggle>
     <div class="pulse-top">
-      <div class="seg"><button data-m="obs">Observed to date</button><button data-m="f30">First 30 days, per release</button></div>
+      <div class="seg"><button data-m="obs">All time, total</button><button data-m="y25">2025 launches, per release</button></div>
       <button class="ghost srcbtn">Show source rows</button>
     </div>
     <div class="bars"></div>
     <div class="mode-note"></div>
-    <div class="sheet"><h4><span>Source rows · 13 releases · read-only</span><button class="ghost srcclose">Close</button></h4><table></table></div>
+    <div class="sheet"><h4><span>Source rows · 40 releases launched in 2025 · read-only</span><button class="ghost srcclose">Close</button></h4><div class="cols"></div></div>
   </div>
-  <div class="src">Cobalt Pulse rehearsal dataset. All pen names, titles and figures are fictional. Read-only: no sending, editing or publishing.</div>
+  <div class="src">Cobalt Fairy KDP Dashboard, KPIs per Book, to 7 December 2026. Sales to date of every 2025 launch, boxsets excluded. Read-only.</div>
   <aside class="notes">
-    <p>Ίδια δεδομένα. Μια δίκαιη ερώτηση. Κάθε βιβλίο παίρνει το ίδιο παράθυρο: τις πρώτες του 30 μέρες. Και η μονάδα είναι ένα release.</p>
+    <p>Ίδια δεδομένα. Μια δίκαιη ερώτηση. Παίρνουμε μόνο βιβλία της ίδιας ηλικίας: όσα βγήκαν μέσα στο 2025. Και η μονάδα είναι ένα release.</p>
     <p class="cue">CLICK</p>
-    <p>Rosemere House: 4.700 δολάρια ανά release.</p>
+    <p>Sally Vixen: 15.800 δολάρια ανά βιβλίο.</p>
     <p class="cue">CLICK</p>
-    <p>Clara Bell: 3.500.</p>
+    <p>Emma Linfield: 12.200.</p>
     <p class="cue">CLICK</p>
-    <p>Ashford Lane: 2.900.</p>
-    <p>Το ranking αντιστρέφεται.</p>
-    <p class="cue">Πατήστε "Show source rows". Δείξτε τα τρία βιβλία της Rosemere.</p>
-    <p>Και δεν χρειάζεται να το πιστέψουμε στα τυφλά. Να τα source rows. Τα τρία releases της Rosemere έφεραν 14.100 δολάρια τις πρώτες 30 μέρες. Διά τρία: 4.700. Κάθε αριθμός οδηγεί πίσω σε ένα row.</p>
-    <p class="cue">Γυρίστε στο "Observed to date" και μετά πάλι στις 30 μέρες.</p>
-    <p>Ίδια δεδομένα, δύο ερωτήσεις, δύο διαφορετικοί νικητές. Η πρώτη απάντηση δεν ήταν ψευδής. Απαντούσε σε μια άλλη ερώτηση.</p>
-    <p>Και μια ειλικρινής επιφύλαξη: τρία releases είναι υπόθεση, όχι ετυμηγορία.</p>
+    <p>Hanna Hamilton: 9.200.</p>
+    <p>Το ranking αντιστρέφεται. Η τελευταία έγινε πρώτη, με σχεδόν 30% περισσότερα ανά βιβλίο από την Emma.</p>
+    <p class="cue">Πατήστε "Show source rows". Δείξτε τη στήλη της Sally.</p>
+    <p>Και δεν χρειάζεται να το πιστέψουμε στα τυφλά. Να τα source rows. Δεκατρία βιβλία της Sally το 2025, 205.000 δολάρια. Διά δεκατρία: 15.800. Κάθε αριθμός οδηγεί πίσω σε ένα row του dashboard.</p>
+    <p class="cue">Γυρίστε στο "All time, total" και μετά πάλι στο "2025 launches".</p>
+    <p>Ίδια δεδομένα, δύο ερωτήσεις, δύο διαφορετικοί νικητές. Η πρώτη απάντηση δεν ήταν ψευδής. Απαντούσε σε μια άλλη ερώτηση: ποιος κατάλογος είναι μεγαλύτερος.</p>
+    <p>Και μια ειλικρινής επιφύλαξη: η Sally γράφει SRR, η Emma και η Hanna CRR. Μέρος της διαφοράς μπορεί να είναι το genre, όχι το pen name.</p>
     <p class="next">Τι μπορούμε λοιπόν να κάνουμε υπεύθυνα με αυτό;</p>
   </aside>
 </section>
@@ -1044,15 +1051,15 @@ svg text{font-family:var(--sans)}
   <h2>A good result gives us a better question</h2>
   <p class="sub">Check the evidence before acting</p>
   <div class="cards">
-    <div class="card"><div class="tag">Investigate</div><h3>What did Rosemere's launches share?</h3><p>Release timing, audience size, campaign support.</p></div>
+    <div class="card"><div class="tag">Investigate</div><h3>Why does Sally Vixen earn more per book?</h3><p>Genre, series position, newsletter size, campaign support.</p></div>
     <div class="card hl"><div class="tag">Decide</div><h3>The manager chooses</h3><p>Review the rows, then decide whether to run a small follow-up test.</p></div>
   </div>
   <aside class="notes">
     <p>Ένα καλό αποτέλεσμα δεν τελειώνει τη συζήτηση. Μας δίνει μια καλύτερη ερώτηση.</p>
     <p>Σας ρωτάω λοιπόν: τι θα θέλατε να μάθετε μετά;</p>
     <p class="cue">Πάρτε μία ή δύο απαντήσεις από την αίθουσα.</p>
-    <p>Να τι ελέγξαμε: το ίδιο παράθυρο, την ίδια μονάδα, ακριβείς παρονομαστές και τα source rows.</p>
-    <p>Και να τι θα μπορούσε ακόμη να το εξηγεί: promotion, release timing, audience size. Τι είχαν κοινό τα launches της Rosemere;</p>
+    <p>Να τι ελέγξαμε: βιβλία ίδιας ηλικίας, την ίδια μονάδα, ακριβείς παρονομαστές και τα source rows.</p>
+    <p>Και να τι θα μπορούσε ακόμη να το εξηγεί: genre, θέση στη σειρά, μέγεθος newsletter, promotion. Γιατί η Sally βγάζει περισσότερα ανά βιβλίο; Κι αν το ξέραμε, θα βγάζαμε περισσότερα Sally αντί για άλλα;</p>
     <p>Εκεί μπαίνει ο manager. Ελέγχει τα rows και αποφασίζει αν υπάρχουν αρκετά στοιχεία για ένα μικρό επόμενο τεστ.</p>
     <p>Αυτό είναι το μοτίβο που θέλω παντού: το εργαλείο κάνει γρήγορα την αριθμητική και δείχνει τη δουλειά του. Οι άνθρωποι κάνουν τις σωστές ερωτήσεις και παίρνουν την απόφαση.</p>
     <p class="cue">ΕΝΑΛΛΑΚΤΙΚΟ: αν κάτι αποτύχει, οι διαφάνειες 34 και 35 λειτουργούν ως απλές διαφάνειες με την ίδια αποκάλυψη.</p>
@@ -1222,21 +1229,13 @@ applyEdits();
 
 // ---------- data ----------
 const FIN=[{y:'2023',rev:1.61,np:1.03},{y:'2024',rev:2.34,np:1.56},{y:'2025',rev:2.79,np:1.70},{y:'2026E',rev:3.13,np:2.11,est:true}];
-const ASOF='2026-12-04';
-const PULSE=[ // pen name, title, release date, first-30-day revenue, observed-to-date revenue (USD, fictional)
-  ['Ashford Lane','A Duke for Midwinter','2026-02-10',3100,4600],
-  ['Ashford Lane','The Wallflower Gambit','2026-03-24',2700,4100],
-  ['Ashford Lane',"Lord Hale's Last Season",'2026-05-05',3300,4500],
-  ['Ashford Lane','An Heiress in Bath','2026-06-16',2600,3700],
-  ['Ashford Lane',"The Viscount's Ledger",'2026-08-04',3000,3900],
-  ['Ashford Lane',"A Scandal at Almack's",'2026-09-15',2700,3200],
-  ['Clara Bell','The Governess Gamble','2026-03-03',3600,5600],
-  ['Clara Bell','Kiss Me at Vauxhall','2026-05-12',3300,5000],
-  ['Clara Bell','The Marquess Next Door','2026-07-21',3700,5200],
-  ['Clara Bell','Miss Pemberton Objects','2026-09-29',3400,4600],
-  ['Rosemere House',"The Earl's Wager",'2026-06-02',4500,6300],
-  ['Rosemere House','A Rake Reformed','2026-08-18',4900,6600],
-  ['Rosemere House','The Duchess Deception','2026-10-27',4700,6000],
+const ASOF='2026-12-07';
+const PENS=[ // pen name, book-code prefix, releases all time, sales all time (KDP Dashboard, 7 Dec 2026, rounded)
+  ['Emma Linfield','EL',120,1121600],['Hanna Hamilton','HH',129,1095100],['Sally Vixen','SV',63,898700]];
+const PULSE=[ // book code, hard launch, sales to date (USD) — every 2025 launch of the three pen names, boxsets excluded
+  ['EL94','2025-01-16',11900],['EL95','2025-02-13',13900],['EL96','2025-03-13',9100],['EL97','2025-04-10',9900],['EL98','2025-05-08',10000],['EL99','2025-06-05',19300],['EL100','2025-07-03',11400],['EL102','2025-07-31',5700],['EL103','2025-08-28',12100],['EL104','2025-09-25',12700],['EL105','2025-10-23',19400],['EL106','2025-11-20',12600],['EL107','2025-12-18',10300],
+  ['HH102','2025-01-02',12200],['HH103','2025-01-28',9400],['HH104','2025-02-25',11900],['HH105','2025-03-25',5800],['HH106','2025-04-22',10100],['HH107','2025-05-20',10700],['HH108','2025-06-17',13100],['HH109','2025-07-15',9400],['HH110','2025-08-12',8400],['HH112','2025-09-09',7000],['HH113','2025-10-07',6800],['HH114','2025-11-04',5600],['HH115','2025-12-02',8000],['HH116','2025-12-28',9800],
+  ['SV37','2025-01-11',20100],['SV38','2025-02-08',20800],['SV39','2025-03-08',13000],['SV40','2025-04-05',19000],['SV41','2025-05-03',20900],['SV42','2025-05-31',18200],['SV43','2025-06-28',9500],['SV44','2025-07-26',15300],['SV45','2025-08-23',10600],['SV46','2025-09-20',16600],['SV47','2025-10-18',9200],['SV48','2025-11-15',16700],['SV49','2025-12-13',15100],
 ];
 const COVERS=[ // title, author, background
   ['The Governess Gamble','Clara Bell','linear-gradient(160deg,#5B1630,#2A0A18)'],
@@ -1296,25 +1295,23 @@ $('#shelf').innerHTML=COVERS.map(([t,a,bg])=>{const pale=bg.includes('#F3E6DA');
 })();
 
 $$('.pulse').forEach(el=>{
-  const pens=['Ashford Lane','Clara Bell','Rosemere House'];
-  const agg=pens.map(p=>{const r=PULSE.filter(x=>x[0]===p);return{p,n:r.length,f30:r.reduce((a,x)=>a+x[3],0),obs:r.reduce((a,x)=>a+x[4],0),
-    dmin:Math.min(...r.map(x=>days(x[2]))),dmax:Math.max(...r.map(x=>days(x[2])))}});
+  const agg=PENS.map(([p,k,n,obs])=>{const r=PULSE.filter(x=>x[0].startsWith(k));return{p,k,n,obs,r,c:r.length,cs:r.reduce((a,x)=>a+x[2],0)}});
   let mode=el.dataset.mode;
-  const v=a=>mode==='f30'?a.f30/a.n:a.obs;
+  const v=a=>mode==='y25'?a.cs/a.c:a.obs;
+  const fmt=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'M':n>=1e5?'$'+Math.round(n/1e3)+'K':usd(Math.round(n/100)*100);
   const dom=[...agg].sort((a,b)=>v(b)-v(a)); // build order follows the slide's starting ranking
   $('.bars',el).innerHTML=dom.map(a=>`<div class="row b" data-p="${a.p}"><div class="nm">${a.p}</div><div class="track"><div class="fill"></div></div><div class="val"></div></div>`).join('');
   const draw=()=>{const mx=Math.max(...agg.map(v))*1.08, order=[...agg].sort((a,b)=>v(b)-v(a));
     agg.forEach(a=>{const row=$(`.row[data-p="${a.p}"]`,el);row.style.order=order.indexOf(a);
       $('.fill',row).style.width=(v(a)/mx*100)+'%';
-      $('.val',row).innerHTML=usd(v(a))+`<span class="calc">${mode==='f30'?`${usd(a.f30)} ÷ ${a.n}`:`${a.n} releases · on sale ${a.dmin}–${a.dmax} days`}</span>`;});
-    const note=$('.mode-note',el); if(note) note.textContent=mode==='f30'?'Same window for every book: its first 30 days. Same unit: one release.':'Different release counts and different time on sale. This answers a different question.';
+      $('.val',row).innerHTML=fmt(v(a))+`<span class="calc">${mode==='y25'?`${usd(a.cs)} ÷ ${a.c} books`:`${a.n} releases, all time`}</span>`;});
+    const note=$('.mode-note',el); if(note) note.textContent=mode==='y25'?'Same age: every book launched in 2025. Same unit: one release.':'Different catalogue sizes, books of every age. This answers a different question.';
     $$('.seg button',el).forEach(b=>b.classList.toggle('on',b.dataset.m===mode));};
   $$('.seg button',el).forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw()});
-  const tbl=$('table',el);
-  if(tbl){let t='<tr><th>Pen name</th><th>Title</th><th>Released</th><th class="r">Days on sale</th><th class="r">First 30 days</th><th class="r">Observed to date</th></tr>';
-    pens.forEach(p=>{PULSE.filter(x=>x[0]===p).forEach(x=>t+=`<tr><td>${x[0]}</td><td><i>${x[1]}</i></td><td>${x[2]}</td><td class="r">${days(x[2])}</td><td class="r">${usd(x[3])}</td><td class="r">${usd(x[4])}</td></tr>`);
-      const a=agg.find(a=>a.p===p);t+=`<tr class="sum"><td>${p}</td><td>${a.n} releases</td><td></td><td></td><td class="r">${usd(a.f30)} ÷ ${a.n} = ${usd(a.f30/a.n)}</td><td class="r">${usd(a.obs)}</td></tr>`;});
-    tbl.innerHTML=t;
+  const box=$('.cols',el);
+  if(box){box.innerHTML=agg.map(a=>`<table><tr><th colspan="3">${a.p}</th></tr><tr><th>Book</th><th>Launched</th><th class="r">Sales to date</th></tr>`+
+      a.r.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td class="r">${usd(x[2])}</td></tr>`).join('')+
+      `<tr class="sum"><td colspan="2">${usd(a.cs)} ÷ ${a.c}</td><td class="r">${usd(a.cs/a.c)}</td></tr></table>`).join('');
     $('.srcbtn',el).onclick=()=>$('.sheet',el).classList.add('open');
     $('.srcclose',el).onclick=()=>$('.sheet',el).classList.remove('open');}
   draw();
