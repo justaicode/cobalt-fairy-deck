@@ -235,7 +235,7 @@ svg text{font-family:var(--sans)}
 .mini{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
 .mini .in{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
 .mini .slide{opacity:1;visibility:visible;animation:none}
-#pleft{display:flex;flex-direction:column;gap:10px}#pleft .lbl{font-size:14px;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
+#pleft{display:flex;flex-direction:column;gap:10px;min-height:0}#pleft .mini{flex:1 1 0;min-height:0;width:auto;max-width:100%;align-self:flex-start}#pleft .lbl+.mini~.lbl{margin-top:10px}#pleft .lbl{font-size:14px;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
 #pnotes{min-height:0;overflow:auto;font-size:26px;line-height:1.5;background:#0B1330;border-radius:10px;padding:22px 26px}
 #pnotes p{margin-bottom:14px} #pnotes .next{color:var(--pale)} #pnotes .cue{color:var(--warm)}
 #pbuild{font-size:16px;color:var(--mute)}
@@ -1172,7 +1172,7 @@ svg text{font-family:var(--sans)}
     <div><span class="lbl">Clock</span><span class="big" id="pclock">–</span></div>
     <div id="pbuild"></div>
   </div>
-  <div id="pleft"><span class="lbl">Next slide</span><div class="mini" id="pnext"><div class="in"></div></div></div>
+  <div id="pleft"><span class="lbl">Now</span><div class="mini" id="pcur"><div class="in"></div></div><span class="lbl">Next slide</span><div class="mini" id="pnext"><div class="in"></div></div></div>
   <div id="pnotes"></div>
 </div>
 
@@ -1335,7 +1335,7 @@ const mmss=t=>{t=Math.round(t);const sg=t<0?'−':'';t=Math.abs(t);return `${sg}
 function drawPresenter(){
   const show=(box,k,st)=>{const inn=$('.in',box);inn.innerHTML='';if(k>=slides.length)return;
     const c=slides[k].cloneNode(true);c.classList.add('active');c.classList.remove('fade');applyBuilds(c,st);inn.appendChild(c);};
-  show($('#pnext'),i+1,0);
+  show($('#pcur'),i,s);show($('#pnext'),i+1,0);
   $('#pnotes').innerHTML=($('.notes',slides[i])||{}).innerHTML||'';
   $('#pslide').textContent=`${slides[i].dataset.n} / ${slides.length}`;
   $('#pplan').textContent=mmss(planEnd[i]);
