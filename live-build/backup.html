@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Cobalt Release Planner</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0B1636;color:#fff;font:20px/1.4 -apple-system,system-ui,sans-serif;padding:28px 36px}
+header{display:flex;align-items:baseline;gap:28px;margin-bottom:22px}
+h1{font-size:34px}
+#count{font-size:22px;padding:6px 16px;border-radius:99px;background:#1D2B5C}
+#count.bad{background:#FF8A3D;color:#1a0d00;font-weight:700}
+main{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{font-size:15px;color:#8FB0F7;text-transform:uppercase;letter-spacing:.08em;padding:0 6px}
+.day{min-height:104px;background:#13214A;border-radius:10px;padding:6px 8px;font-size:15px}
+.day.out{opacity:.25}
+.day b{display:block;font-size:14px;color:#8FB0F7;margin-bottom:3px}
+.ev{background:#2F5BEA;border-radius:6px;padding:2px 6px;margin-bottom:3px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.c{background:#FF8A3D;color:#1a0d00}
+.nl{font-size:13px;color:#BFD0FF}
+.nl.c{color:#FF8A3D;font-weight:700}
+#monthbar{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+button{font:inherit;font-size:17px;border:0;border-radius:8px;padding:7px 14px;background:#1D2B5C;color:#fff;cursor:pointer}
+button.p{background:#2F5BEA}
+table{width:100%;border-collapse:collapse;font-size:17px}
+td,th{padding:7px 6px;border-bottom:1px solid #22325F;text-align:left;vertical-align:top}
+th{font-size:14px;color:#8FB0F7;text-transform:uppercase;letter-spacing:.06em}
+tr.c td{color:#FFB98A}
+.why{display:block;font-size:15px;color:#FF8A3D}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#13214A;padding:14px;border-radius:12px;margin-bottom:16px}
+input{font:inherit;font-size:17px;padding:7px 9px;border-radius:7px;border:1px solid #2B3D73;background:#0B1636;color:#fff}
+label{font-size:13px;color:#8FB0F7;display:flex;flex-direction:column;gap:3px}
+</style></head><body>
+<header><h1>Cobalt Release Planner</h1><span id="count"></span></header>
+<main>
+<section><div id="monthbar"><button id="prev">‹</button><strong id="mname" style="font-size:24px"></strong><button id="next">›</button></div><div class="cal" id="cal"></div></section>
+<section>
+<form id="f"><label>Release date<input type="date" name="date" required></label><label>Pen name<input name="pen" required list="pens"></label>
+<label>Title<input name="title" required></label><label>Newsletter date<input type="date" name="nl"></label>
+<div style="grid-column:1/3;display:flex;gap:8px"><button class="p" id="save">Add release</button><button type="button" id="cancel" hidden>Cancel</button></div></form>
+<datalist id="pens"></datalist>
+<table><thead><tr><th>Date</th><th>Pen name / title</th><th>Newsletter</th><th></th></tr></thead><tbody id="list"></tbody></table>
+</section></main>
+<script>
+const SAMPLE=`2027-03-02, Rosemere House, The Earl's Wager, 2027-03-04
+2027-03-04, Ashford Lane, A Duke Most Improper, 2027-03-06
+2027-03-05, Clara Bell, The Governess Gambit, 2027-03-08
+2027-03-09, Elspeth Gray, Highland Vows, 2027-03-11
+2027-03-11, Rosemere House, A Season of Secrets, 2027-03-13
+2027-03-15, Ashford Lane, The Rake Returns, 2027-03-17
+2027-03-17, Clara Bell, Miss Hartley's Bargain, 2027-03-19
+2027-03-19, Elspeth Gray, The Laird's Promise, 2027-03-22
+2027-03-23, Rosemere House, The Viscount's Folly,
+2027-03-25, Ashford Lane, Midnight at Almack's, 2027-03-27
+2027-03-29, Clara Bell, An Heiress Unmasked, 2027-03-31`;
+let R=SAMPLE.split('\n').map((l,i)=>{const[date,pen,title,nl]=l.split(',').map(s=>s.trim());return{id:i+1,date,pen,title,nl:nl||''}});
+let nextId=R.length+1,editing=null,month='2027-03';
+const $=s=>document.querySelector(s),days=d=>Date.parse(d)/864e5,esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+function conflicts(){const c={};const add=(r,why)=>(c[r.id]=c[r.id]||[]).push(why);
+  R.forEach(a=>R.forEach(b=>{if(a.id<b.id&&a.pen===b.pen){const g=Math.abs(days(a.date)-days(b.date));
+    if(g<7){const[x,y]=[a.date,b.date].sort(),w=`${a.pen}: releases ${g} days apart (${fmt(x)} and ${fmt(y)})`;add(a,w);add(b,w)}}}));
+  R.forEach(r=>{if(r.nl&&r.nl<r.date)add(r,`Newsletter on ${fmt(r.nl)} is before the release on ${fmt(r.date)}`)});return c}
+function render(){const C=conflicts();
+  const open=new Set(Object.values(C).flat()).size;
+  $('#count').textContent=open?`⚠ ${open} conflict${open>1?'s':''}`:'✓ No conflicts';$('#count').className=open?'bad':'';
+  const [y,m]=month.split('-').map(Number),first=new Date(y,m-1,1),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));
+  $('#mname').textContent=first.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let k=0;k<42;k++){const d=new Date(start);d.setDate(start.getDate()+k);const iso=d.toLocaleDateString('sv');
+    h+=`<div class="day${d.getMonth()!==m-1?' out':''}"><b>${d.getDate()}</b>`+
+      R.filter(r=>r.date===iso).map(r=>`<div class="ev${C[r.id]?' c':''}" title="${esc(r.title)}">${esc(r.pen)}</div>`).join('')+
+      R.filter(r=>r.nl===iso).map(r=>`<div class="nl${C[r.id]&&r.nl<r.date?' c':''}">✉ ${esc(r.pen)}</div>`).join('')+'</div>'}
+  $('#cal').innerHTML=h;
+  $('#list').innerHTML=[...R].sort((a,b)=>a.date.localeCompare(b.date)).map(r=>`<tr class="${C[r.id]?'c':''}"><td>${fmt(r.date)}</td><td><b>${esc(r.pen)}</b><br>${esc(r.title)}${(C[r.id]||[]).map(w=>`<span class="why">⚠ ${esc(w)}</span>`).join('')}</td><td>${r.nl?fmt(r.nl):'–'}</td><td><button data-e="${r.id}">Edit</button> <button data-d="${r.id}">✕</button></td></tr>`).join('');
+  $('#pens').innerHTML=[...new Set(R.map(r=>r.pen))].map(p=>`<option value="${esc(p)}">`).join('')}
+$('#f').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const r={date:f.date,pen:f.pen.trim(),title:f.title.trim(),nl:f.nl};
+  if(editing){Object.assign(R.find(x=>x.id===editing),r);editing=null}else R.push({id:nextId++,...r});
+  month=r.date.slice(0,7);e.target.reset();$('#save').textContent='Add release';$('#cancel').hidden=true;render()};
+$('#cancel').onclick=()=>{editing=null;$('#f').reset();$('#save').textContent='Add release';$('#cancel').hidden=true};
+$('#list').onclick=e=>{const d=e.target.dataset;if(d.d){R=R.filter(r=>r.id!=d.d);render()}
+  if(d.e){const r=R.find(x=>x.id==d.e),f=$('#f');editing=r.id;f.date.value=r.date;f.pen.value=r.pen;f.title.value=r.title;f.nl.value=r.nl;$('#save').textContent='Save changes';$('#cancel').hidden=false;f.date.focus()}};
+$('#prev').onclick=()=>{const[y,m]=month.split('-').map(Number);const d=new Date(y,m-2,1);month=d.toLocaleDateString('sv').slice(0,7);render()};
+$('#next').onclick=()=>{const[y,m]=month.split('-').map(Number);const d=new Date(y,m,1);month=d.toLocaleDateString('sv').slice(0,7);render()};
+render();
+</script></body></html>

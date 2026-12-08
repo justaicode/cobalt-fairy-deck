@@ -1,0 +1,12 @@
+ON STAGE, slide 20: two changes, let the room watch the app react.
+
+1. Add a release:
+   2027-03-12 · Clara Bell · The Wallflower's Wager · newsletter 2027-03-10
+   Expect 2 conflicts:
+   - Clara Bell: releases 5 days apart (12 Mar and 17 Mar)
+   - Newsletter on 10 Mar is before the release on 12 Mar
+
+2. Fix it: change the date to 2027-04-05 and the newsletter to 2027-04-07.
+   Expect: 0 conflicts.
+
+If the live build fails or looks wrong: open backup.html (same folder) and do the same two steps.

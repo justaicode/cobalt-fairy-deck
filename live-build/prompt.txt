@@ -1,0 +1,23 @@
+Build a single-page web app called "Cobalt Release Planner".
+
+It shows our upcoming book releases on a month calendar and in a list next to it. Each release has a date, a pen name, a title and an optional newsletter date (the day FairyMail promotes it). Start with the sample data below.
+
+Let me add, edit and delete releases with a simple form. Check the plan automatically and flag every conflict in orange with a one-line reason:
+1. Two releases from the same pen name less than 7 days apart.
+2. A newsletter scheduled before its book is released.
+Show the number of open conflicts at the top, and update everything instantly when I change something.
+
+Make it easy to read on a big screen: large type, dark navy background, white text, one orange accent for conflicts. No login and no server; everything runs in the browser.
+
+Sample data (date, pen name, title, newsletter date):
+2027-03-02, Rosemere House, The Earl's Wager, 2027-03-04
+2027-03-04, Ashford Lane, A Duke Most Improper, 2027-03-06
+2027-03-05, Clara Bell, The Governess Gambit, 2027-03-08
+2027-03-09, Elspeth Gray, Highland Vows, 2027-03-11
+2027-03-11, Rosemere House, A Season of Secrets, 2027-03-13
+2027-03-15, Ashford Lane, The Rake Returns, 2027-03-17
+2027-03-17, Clara Bell, Miss Hartley's Bargain, 2027-03-19
+2027-03-19, Elspeth Gray, The Laird's Promise, 2027-03-22
+2027-03-23, Rosemere House, The Viscount's Folly,
+2027-03-25, Ashford Lane, Midnight at Almack's, 2027-03-27
+2027-03-29, Clara Bell, An Heiress Unmasked, 2027-03-31
