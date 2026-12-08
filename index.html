@@ -253,6 +253,7 @@ svg text{font-family:var(--sans)}
 #edpanel button{font:600 14px var(--sans);border:0;border-radius:8px;padding:9px 12px;margin:6px 6px 0 0;cursor:pointer;background:#1D2B5C;color:#fff}
 #edpanel button.primary{background:var(--cobalt)}
 #edpanel .hint{color:var(--mute)}
+#ednotes{margin-top:8px;background:#05091A;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.5;max-height:45vh;overflow:auto;outline:none}#ednotes:focus{border-color:var(--cobalt)}#ednotes p{margin:0 0 8px}#ednotes .cue{color:var(--warm)}#ednotes .next{color:var(--pale)}
 #edsel{color:#fff;background:#141F45;border-radius:8px;padding:8px 10px}
 #edmsg{margin-top:12px;min-height:1.4em;font-weight:600}
 
@@ -1303,7 +1304,8 @@ function render(){
   applyBuilds(slides[i],s);
   history.replaceState(null,'',`${location.search}#${i+1}.${s}`);
   if(pwin&&!pwin.closed) pwin.postMessage({i,s},'*');
-  if(MODE==='presenter') drawPresenter();}
+  if(MODE==='presenter') drawPresenter();
+  if(EDIT.on){if(EDIT.sel&&!slides[i].contains(EDIT.sel))select(null);else panel()}}
 function go(d){
   if(d>0){if(s<steps(slides[i])) s++; else if(i<slides.length-1){i++;s=0;}}
   else{if(s>0) s--; else if(i>0){i--;s=steps(slides[i]);}}
@@ -1380,8 +1382,13 @@ function panel(){
   if(el) h+='<h4>Selected</h4><div id="edsel"></div>'+PROPS.map(([p,l,a,b])=>slider('p:'+p,l,a,b,getProp(el,p))).join('')+
     '<div><button id="edparent">Select the box around it</button><button id="edreset">Reset this item</button><button id="eddone">Done</button></div>';
   else h+='<h4>Whole deck</h4><div class="hint">Changes apply to every slide.</div>'+VARS.map(([v,l,a,b])=>slider('v:'+v,l,a,b,px(root.getPropertyValue(v)))).join('');
+  const nt=$('.notes',slides[i]);if(nt) h+=`<h4>Speaker notes · slide ${i+1}</h4><div class="hint">Type to change. Enter starts a new paragraph.</div><div id="ednotes" contenteditable="true" spellcheck="true"></div>`;
   h+='<h4>File</h4><button class="primary" id="edsave">Save (⌘S)</button><button id="edexit">Exit edit mode</button><div id="edmsg"></div>';
   P.innerHTML=h;
+  const ed=$('#ednotes');if(ed){ed.innerHTML=nt.innerHTML;
+    ed.onfocus=()=>document.execCommand('defaultParagraphSeparator',false,'p');
+    ed.oninput=()=>{nt.innerHTML=strip(ed.innerHTML);const sn=LIVE2SRC.get(nt);if(sn)sn.innerHTML=nt.innerHTML;changed()};
+    ed.onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))};}
   if(el) $('#edsel').textContent=el.textContent.trim().slice(0,70)||el.className||el.tagName;
   $$('input[type=range]',P).forEach(r=>r.oninput=()=>{const[t,k]=r.dataset.k.split(':');r.previousElementSibling.lastChild.textContent=r.value;
     t==='p'?setProp(EDIT.sel,k,+r.value):setVar(k,+r.value)});
