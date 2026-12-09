@@ -212,14 +212,14 @@ svg text{font-family:var(--sans)}
 .claim .ai{background:#fff;border:1px solid var(--l-line);border-radius:18px;padding:20px 28px;box-shadow:0 6px 20px rgba(11,22,54,.08)}
 .claim .ai b{color:var(--cobalt);font-size:18px;letter-spacing:.14em;display:block;margin-bottom:6px}
 .claim .ask{font-family:var(--serif);font-size:40px;font-style:italic}
-.sheet{position:absolute;inset:150px 140px 100px;background:#fff;border-radius:24px;box-shadow:0 30px 80px rgba(11,22,54,.25);padding:32px 44px;display:none;overflow:hidden;z-index:5}
+.sheet{position:absolute;inset:150px 60px 100px;background:#fff;border-radius:24px;box-shadow:0 30px 80px rgba(11,22,54,.25);padding:32px 44px;display:none;overflow:hidden;z-index:5}
 .sheet.open{display:block}
 .sheet h4{font-size:26px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .sheet table{width:100%;border-collapse:collapse;font-size:20px;font-variant-numeric:tabular-nums}
 .sheet th{text-align:left;color:var(--l-mute);font-weight:600;padding:7px 10px;border-bottom:2px solid var(--l-line)}
 .sheet td{padding:6px 10px;border-bottom:1px solid var(--l-line)}
 .sheet .r{text-align:right}
-.sheet .cols{display:flex;gap:28px;align-items:flex-start;margin-top:20px}.sheet .cols table{flex:1}.sheet .cols table{font-size:17px}.sheet .cols td,.sheet .cols th{padding:3px 8px}
+.sheet .cols{display:flex;gap:18px;align-items:flex-start;margin-top:20px}.sheet .cols table{flex:1}.sheet .cols table{font-size:15px}.sheet .cols td,.sheet .cols th{padding:4px 5px;white-space:nowrap}
 .sheet tr.sum td{font-weight:700;border-bottom:2px solid var(--l-line);background:#F4F6FB}
 .chips{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px}
 .chip{border-radius:999px;padding:12px 24px;font-size:26px;font-weight:600;border:1.5px solid var(--line);color:var(--soft)}
@@ -472,10 +472,10 @@ svg text{font-family:var(--sans)}
       <div class="msg you">Should we translate our best-selling Regency series into German next year?</div>
       <div class="msg ai b"><span class="lab">Step 1 · Frame it</span>The decision is translate or wait in 2027, judged on market size, translation cost and how long it takes to earn that cost back.</div>
       <div class="msg ai b"><span class="lab">Step 2 · Gather evidence</span>German Regency titles, bestseller ranks, price points and translation rates over 12 months, with a source link for each figure.</div>
-      <div class="msg ai b"><span class="lab">Step 3 · Run the numbers</span>12 books cost $50K (AI + human editor) to $187K (literary translator). Only the AI-assisted route can break even in 3 years, and only if a German book earns 35%+ of its English income. Verdict: test books 1–3 first (~$13K).</div>
+      <div class="msg ai b"><span class="lab">Step 3 · Run the numbers</span>12 books cost $50K (AI + human editor) to $187K (literary translator). Even the cheapest route needs 2+ years to pay back. A new English book costs ~$1–2K and pays back in about a month. Verdict: not in 2027. $50K funds ~30 new English books.</div>
     </div>
   </div>
-  <div class="src">Research run, Dec 2026: VdÜ fee survey (Aug 2025), KDP page rates by store (Jul 2026), Börsenverein (Jul 2026), author case studies. English baseline: our 2025 SRR books, ~$12K each. German income share is an assumption.</div>
+  <div class="src">Research run, Dec 2026: VdÜ fee survey (Aug 2025), KDP page rates by store (Jul 2026), Börsenverein (Jul 2026), author case studies. English baseline and new-book cost: our KDP Dashboard. German income share is an assumption.</div>
   <aside class="notes">
     <p>Το τρίτο κύμα είναι το reasoning. Να μια ερώτηση που θα μπορούσαμε πραγματικά να έχουμε: να μεταφράσουμε στα γερμανικά την πιο πετυχημένη μας σειρά Regency;</p>
     <p>Αντί για απάντηση μιας γραμμής, το μοντέλο τη δουλεύει βήμα βήμα.</p>
@@ -485,7 +485,7 @@ svg text{font-family:var(--sans)}
     <p>Βήμα δεύτερο, μαζεύει στοιχεία: γερμανικούς τίτλους Regency, bestseller ranks, τιμές και κόστος μετάφρασης, με source link για κάθε αριθμό.</p>
     <p class="cue">CLICK</p>
     <p>Και βήμα τρίτο, αυτό που πραγματικά μας ενδιαφέρει: βγάζει τα νούμερα. Κόστος, πωλήσεις, κέρδος, break-even. Όχι ένα νούμερο, αλλά ένα εύρος: 12 βιβλία κοστίζουν από 50 χιλιάδες με AI και human editor, μέχρι 187 χιλιάδες με literary translator. Με literary translator δεν βγαίνουμε ποτέ σε τρία χρόνια. Με AI και editor βγαίνουμε μόνο αν κάθε γερμανικό βιβλίο φέρει τουλάχιστον 35% από ό,τι φέρνει στα αγγλικά.</p>
-    <p>Και η πρόταση δεν είναι «ναι» ή «όχι». Είναι: μεταφράζουμε πρώτα τα βιβλία 1 έως 3, περίπου 13 χιλιάδες, και συνεχίζουμε μόνο αν σε έξι μήνες φέρνουν πάνω από 35%. Και μας λέει και τι δεν ξέρει: κανείς δεν δημοσιεύει πόσους συνδρομητές KU έχει η Γερμανία, και το page rate εκεί είναι περίπου 65–70% του αμερικανικού.</p>
+    <p>Και μετά το AI κάνει τη σύγκριση που μετράει για εμάς: ένα καινούργιο αγγλικό βιβλίο κοστίζει γύρω στις 1 με 2 χιλιάδες και μας τις επιστρέφει σε περίπου έναν μήνα. Η γερμανική μετάφραση, ακόμη και η φθηνότερη, θέλει πάνω από δύο χρόνια. Άρα η απάντηση είναι: όχι το 2027. Με τα ίδια 50 χιλιάδες βγάζουμε περίπου 30 καινούργια αγγλικά βιβλία. Και μας λέει και τι δεν ξέρει: κανείς δεν δημοσιεύει πόσους συνδρομητές KU έχει η Γερμανία, και το page rate εκεί είναι περίπου 65–70% του αμερικανικού.</p>
     <p>Αυτό είναι ένα business case που θα μας έπαιρνε μέρες. Το AI το έβγαλε σε τρία λεπτά, πριν ξοδέψουμε ένα δολάριο. Και ανοίγετε πάντα τα source links.</p>
     <p class="cue">Τα νούμερα είναι από πραγματική έρευνα (Δεκ 2026) με τα δικά μας SRR έσοδα ως βάση. Το ποσοστό των γερμανικών εσόδων είναι υπόθεση, όχι στοιχείο.</p>
     <p class="next">Και τώρα το πιο νέο κύμα. AI που κάνει τη δουλειά.</p>
@@ -1232,10 +1232,10 @@ const FIN=[{y:'2023',rev:1.61,np:1.03},{y:'2024',rev:2.34,np:1.56},{y:'2025',rev
 const ASOF='2026-12-07';
 const PENS=[ // pen name, book-code prefix, releases all time, sales all time (KDP Dashboard, 7 Dec 2026, rounded)
   ['Emma Linfield','EL',120,1121600],['Hanna Hamilton','HH',129,1095100],['Sally Vixen','SV',63,898700]];
-const PULSE=[ // book code, hard launch, sales to date (USD) — every 2025 launch of the three pen names, boxsets excluded
-  ['EL94','2025-01-16',11900],['EL95','2025-02-13',13900],['EL96','2025-03-13',9100],['EL97','2025-04-10',9900],['EL98','2025-05-08',10000],['EL99','2025-06-05',19300],['EL100','2025-07-03',11400],['EL102','2025-07-31',5700],['EL103','2025-08-28',12100],['EL104','2025-09-25',12700],['EL105','2025-10-23',19400],['EL106','2025-11-20',12600],['EL107','2025-12-18',10300],
-  ['HH102','2025-01-02',12200],['HH103','2025-01-28',9400],['HH104','2025-02-25',11900],['HH105','2025-03-25',5800],['HH106','2025-04-22',10100],['HH107','2025-05-20',10700],['HH108','2025-06-17',13100],['HH109','2025-07-15',9400],['HH110','2025-08-12',8400],['HH112','2025-09-09',7000],['HH113','2025-10-07',6800],['HH114','2025-11-04',5600],['HH115','2025-12-02',8000],['HH116','2025-12-28',9800],
-  ['SV37','2025-01-11',20100],['SV38','2025-02-08',20800],['SV39','2025-03-08',13000],['SV40','2025-04-05',19000],['SV41','2025-05-03',20900],['SV42','2025-05-31',18200],['SV43','2025-06-28',9500],['SV44','2025-07-26',15300],['SV45','2025-08-23',10600],['SV46','2025-09-20',16600],['SV47','2025-10-18',9200],['SV48','2025-11-15',16700],['SV49','2025-12-13',15100],
+const PULSE=[ // book code, hard launch, sales to date (USD), title — every 2025 launch of the three pen names, boxsets excluded
+  ['EL94','2025-01-16',11900,"Duke of Gold"],['EL95','2025-02-13',13900,"A Duchess Replaced"],['EL96','2025-03-13',9100,"His Wild Duchess"],['EL97','2025-04-10',9900,"Duke of Bronze"],['EL98','2025-05-08',10000,"A Duchess Untamed"],['EL99','2025-06-05',19300,"Duke of Diamonds"],['EL100','2025-07-03',11400,"A Duchess Rescued"],['EL102','2025-07-31',5700,"His Haunted Duchess"],['EL103','2025-08-28',12100,"The Duke’s Scottish Spinster"],['EL104','2025-09-25',12700,"Duke of Emeralds"],['EL105','2025-10-23',19400,"His Mad Duchess"],['EL106','2025-11-20',12600,"Duke of Rubies"],['EL107','2025-12-18',10300,"A Duchess Snowbound"],
+  ['HH102','2025-01-02',12200,"Ruining the Duke’s Wedding"],['HH103','2025-01-28',9400,"His Unexpected Duchess"],['HH104','2025-02-25',11900,"His Dutiful Duchess"],['HH105','2025-03-25',5800,"Seven Days with her Duke"],['HH106','2025-04-22',10100,"A Bride for the Scottish Duke"],['HH107','2025-05-20',10700,"The Dark Duke’s Cinderella"],['HH108','2025-06-17',13100,"Ruined by the Northern Duke"],['HH109','2025-07-15',9400,"Never his Duchess"],['HH110','2025-08-12',8400,"My Disastrous Duchess"],['HH112','2025-09-09',7000,"The Duke’s Return"],['HH113','2025-10-07',6800,"Not his Marchioness"],['HH114','2025-11-04',5600,"My Unruly Duchess"],['HH115','2025-12-02',8000,"The Beastly Duke’s Christmas Bride"],['HH116','2025-12-28',9800,"The Earl’s Nun Bride"],
+  ['SV37','2025-01-11',20100,"Trapped with her Cruel Duke"],['SV38','2025-02-08',20800,"His Runaway Duchess"],['SV39','2025-03-08',13000,"His Duchess’ Wicked List"],['SV40','2025-04-05',19000,"A Virgin for the Ton’s Wolf"],['SV41','2025-05-03',20900,"His Tempting Duchess"],['SV42','2025-05-31',18200,"Wedded to the Deviant Duke"],['SV43','2025-06-28',9500,"His Duchess’ Mischief"],['SV44','2025-07-26',15300,"His Arranged Duchess"],['SV45','2025-08-23',10600,"A Virgin for the Duke of Scars"],['SV46','2025-09-20',16600,"Married to the Icy Duke"],['SV47','2025-10-18',9200,"A Virgin for the Duke of Depravity"],['SV48','2025-11-15',16700,"His Auctioned Duchess"],['SV49','2025-12-13',15100,"Ravished by the Ruthless Duke"],
 ];
 const COVERS=[ // title, author, background
   ['The Governess Gamble','Clara Bell','linear-gradient(160deg,#5B1630,#2A0A18)'],
@@ -1309,9 +1309,9 @@ $$('.pulse').forEach(el=>{
     $$('.seg button',el).forEach(b=>b.classList.toggle('on',b.dataset.m===mode));};
   $$('.seg button',el).forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw()});
   const box=$('.cols',el);
-  if(box){box.innerHTML=agg.map(a=>`<table><tr><th colspan="3">${a.p}</th></tr><tr><th>Book</th><th>Launched</th><th class="r">Sales to date</th></tr>`+
-      a.r.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td class="r">${usd(x[2])}</td></tr>`).join('')+
-      `<tr class="sum"><td colspan="2">${usd(a.cs)} ÷ ${a.c}</td><td class="r">${usd(a.cs/a.c)}</td></tr></table>`).join('');
+  if(box){box.innerHTML=agg.map(a=>`<table><tr><th colspan="4">${a.p}</th></tr><tr><th>Code</th><th>Title</th><th>2025</th><th class="r">Sales</th></tr>`+
+      a.r.map(x=>`<tr><td>${x[0]}</td><td><i>${x[3]}</i></td><td>${new Date(x[1]).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</td><td class="r">${usd(x[2])}</td></tr>`).join('')+
+      `<tr class="sum"><td colspan="3">${usd(a.cs)} ÷ ${a.c}</td><td class="r">${usd(a.cs/a.c)}</td></tr></table>`).join('');
     $('.srcbtn',el).onclick=()=>$('.sheet',el).classList.add('open');
     $('.srcclose',el).onclick=()=>$('.sheet',el).classList.remove('open');}
   draw();
